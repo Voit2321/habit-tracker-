@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C0D1A">
+<meta name="description" content="Трекер звичок: щоденні цілі, цілі на термін, статистика й історія">
+<title>Трекер звичок</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap">
+<style>
+
+body{margin:0;background:#0C0D1A}
+a{color:#A99CFF}a:hover{color:#C9C0FF}
+.app{--bg:#0C0D1A;--surface:rgba(27,28,48,.74);--surface2:#212338;--line:rgba(255,255,255,.07);--text:#F5F5FA;--text2:#ABABC4;--text3:#8F8FAB;--accent:#6352F5;--accentText:#A99CFF;--onAccent:#FFFFFF;--accentSoft:rgba(139,124,255,.16);--ringA:#B39CFF;--ringB:#5A7CFF;--track:rgba(139,124,255,.14);--barMuted:rgba(139,124,255,.38);--calTrack:rgba(255,255,255,.1);--fullBg:rgba(139,124,255,.2);--ctrl:rgba(255,255,255,.42);--bar:rgba(26,27,46,.86);--overlay:rgba(4,4,14,.62);--glow:rgba(139,124,255,.6);--shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.28);--barShadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.5);--solid:#1A1B2E;--glowA:rgba(124,92,255,.30);--glowB:rgba(64,110,255,.20);--glowSoft:rgba(139,124,255,.35);--heroBg:radial-gradient(130% 150% at 0% 0%,rgba(139,124,255,.32),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(70,110,255,.24),transparent 60%);--innerDisc:rgba(255,255,255,.03);--noise:.05;--prevBar:rgba(255,255,255,.16);--up:#3DDC97;--upBg:rgba(61,220,151,.14);--danger:#FF6B6B;--dangerSoft:rgba(255,107,107,.14);--toast:#F3F2FA;--toastText:#14131F;--toastAction:#4A3AD6;--sport:#FF9548;--sportBg:rgba(255,149,72,.15);--work:#38C6F4;--workBg:rgba(56,198,244,.14);--study:#FF6FAE;--studyBg:rgba(255,111,174,.14);--health:#3DDC97;--healthBg:rgba(61,220,151,.14)}
+.app.light{--bg:#F4F4FA;--surface:rgba(255,255,255,.8);--surface2:#ECECF4;--line:rgba(20,19,31,.07);--text:#14131F;--text2:#55546B;--text3:#636279;--accent:#5B4BEB;--accentText:#4A3AD6;--onAccent:#FFFFFF;--accentSoft:rgba(91,75,235,.1);--ringA:#9B7BFF;--ringB:#4B6BFF;--track:rgba(91,75,235,.1);--barMuted:rgba(91,75,235,.3);--calTrack:rgba(20,19,31,.1);--fullBg:rgba(91,75,235,.14);--ctrl:#8C8BA3;--bar:rgba(255,255,255,.9);--overlay:rgba(20,19,31,.36);--glow:rgba(91,75,235,.45);--shadow:0 1px 2px rgba(20,19,31,.04),0 14px 34px rgba(40,30,120,.08);--barShadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 36px rgba(40,30,120,.16);--solid:#FFFFFF;--glowA:rgba(124,92,255,.16);--glowB:rgba(64,140,255,.12);--glowSoft:rgba(91,75,235,.22);--heroBg:radial-gradient(130% 150% at 0% 0%,rgba(139,124,255,.22),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(70,140,255,.16),transparent 60%);--innerDisc:rgba(91,75,235,.04);--noise:.035;--prevBar:rgba(20,19,31,.14);--up:#0B7F52;--upBg:rgba(14,154,99,.1);--danger:#D93636;--dangerSoft:rgba(217,54,54,.09);--toast:#1B1A29;--toastText:#F5F5FA;--toastAction:#B3A6FF;--sport:#D46A10;--sportBg:rgba(212,106,16,.11);--work:#0A8FC2;--workBg:rgba(10,143,194,.1);--study:#D63A84;--studyBg:rgba(214,58,132,.1);--health:#0E9A63;--healthBg:rgba(14,154,99,.1)}
+.app *{box-sizing:border-box}.app button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.app button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.app button:disabled{cursor:default}.app input::placeholder{color:var(--text3)}.app button:active:not(:disabled){transform:scale(.96)}
+.glass{-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}.app button{transition:transform .16s cubic-bezier(.3,1.4,.5,1)}.tab-btn.on .ic{box-shadow:0 0 18px var(--glowSoft)}.tab-btn.on svg{transform:translateY(-1px)}.tab-enter>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}.tab-enter>*:nth-child(2){animation-delay:.04s}.tab-enter>*:nth-child(3){animation-delay:.08s}.tab-enter>*:nth-child(4){animation-delay:.12s}.tab-enter>*:nth-child(5){animation-delay:.16s}.tab-enter>*:nth-child(n+6){animation-delay:.2s}@keyframes rise{from{opacity:0;transform:translateY(14px)}}.burst{position:absolute;inset:0;border-radius:50%;opacity:0;box-shadow:0 0 0 2px var(--accent);animation:burst2 .55s ease-out}@keyframes burst2{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}.orbit{transform-origin:74px 74px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.float{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-5px)}}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.tab-btn{color:var(--text3);transition:color .2s}.tab-btn .ic{transition:background .25s}.tab-btn.on{color:var(--accentText)}.tab-btn.on .ic{background:var(--accentSoft)}
+.seg{color:var(--text2);transition:color .2s}.seg.on{color:var(--text)}.step-minus:disabled{opacity:.35}
+.cal .num{color:var(--text2);font-weight:600}.cal.full .num{color:var(--text)}.cal.today .num{color:var(--accentText);font-weight:800}.cal.future .num{color:var(--text3)}.cal.sel{background:var(--surface2)}
+.tab-enter{animation:tabIn .4s cubic-bezier(.2,.8,.2,1)}@keyframes tabIn{from{opacity:0;transform:translateY(12px)}}
+.check-pop{animation:pop .34s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.5)}}
+.check-draw{stroke-dasharray:24;stroke-dashoffset:0;animation:draw .34s .08s ease-out backwards}@keyframes draw{from{stroke-dashoffset:24}}
+.sheet-in{animation:sheetIn .36s cubic-bezier(.2,.8,.2,1)}@keyframes sheetIn{from{transform:translateY(100%)}}.fade-in{animation:fadeIn .25s ease-out}@keyframes fadeIn{from{opacity:0}}
+.toast-up{animation:toastUp .4s cubic-bezier(.2,.9,.25,1.1)}@keyframes toastUp{from{opacity:0;transform:translateY(16px)}}.toast-in{animation:toastIn .45s cubic-bezier(.2,.9,.25,1.2)}@keyframes toastIn{from{opacity:0;transform:translateY(-18px)}}
+.confetti span{position:absolute;left:50%;top:50%;opacity:0;animation:burst 1.5s cubic-bezier(.12,.7,.3,1) var(--d) forwards}@keyframes burst{from{opacity:1;transform:translate(-50%,-50%) scale(.4)}70%{opacity:1}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r))}}
+.glow{animation:glow 1.8s ease-in-out 2}@keyframes glow{50%{filter:drop-shadow(0 0 16px var(--glow))}}
+@media (prefers-reduced-motion: reduce){.app *{animation:none!important;transition:none!important}.confetti{display:none}}
+
+html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{height:100%}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div class="app {{themeClass}}" style="width: 100%; max-width: 520px; height: 100%; margin: 0 auto; position: relative; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="gMain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ringA)"></stop><stop offset="1" style="stop-color: var(--ringB)"></stop></linearGradient>
+<linearGradient id="g-sport" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--sport)"></stop><stop offset="1" style="stop-color: var(--sport); stop-opacity: .6"></stop></linearGradient>
+<linearGradient id="g-work" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--work)"></stop><stop offset="1" style="stop-color: var(--work); stop-opacity: .6"></stop></linearGradient>
+<linearGradient id="g-study" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--study)"></stop><stop offset="1" style="stop-color: var(--study); stop-opacity: .6"></stop></linearGradient>
+<linearGradient id="g-health" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--health)"></stop><stop offset="1" style="stop-color: var(--health); stop-opacity: .6"></stop></linearGradient>
+<linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--ringA); stop-opacity: .32"></stop><stop offset="1" style="stop-color: var(--ringA); stop-opacity: 0"></stop></linearGradient>
+</defs>
+</svg>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+<div style="position: absolute; top: -140px; left: -110px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, var(--glowA), transparent 68%)"></div>
+<div style="position: absolute; top: 330px; right: -170px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, var(--glowB), transparent 68%)"></div>
+<svg width="100%" height="100%" style="position: absolute; inset: 0; opacity: var(--noise); mix-blend-mode: overlay"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#nz)"></rect></svg>
+</div>
+
+<sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
+<section class="scroll tab-enter" aria-label="Сьогодні" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; padding: 0 20px calc(116px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: calc(24px + env(safe-area-inset-top))">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 14px; font-weight: 500; color: var(--text2)">{{dateLong}}</span>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Сьогодні</h1>
+</div>
+<div style="display: flex; gap: 8px; flex: none">
+<button class="glass" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg>
+</button>
+<sc-if value="{{canEdit}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{toggleEdit}}" aria-label="{{editLabel}}" aria-pressed="{{editPressed}}" style="width: 44px; height: 44px; border-radius: 50%; background: {{editBg}}; color: {{editFg}}; border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{editIcon}}"></path></svg>
+</button>
+</sc-if>
+</div>
+</header>
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<div class="fade-in" role="status" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--dangerSoft); color: var(--text)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--danger)"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+<span style="font-size: 14px; line-height: 1.45">Натисніть на кошик біля цілі, яка вам не цікава. Прибрану ціль можна повернути.</span>
+</div>
+</sc-if>
+<sc-if value="{{hasTasks}}" hint-placeholder-val="{{ true }}">
+<button class="glass" onClick="{{goStats}}" aria-label="{{sum.aria}}" style="display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; padding: 20px 18px; border-radius: 30px; background: var(--heroBg), var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow)">
+<div style="position: relative; width: 76px; height: 76px; flex: none">
+<svg width="76" height="76" viewBox="0 0 76 76" style="transform: rotate(-90deg)" aria-hidden="true">
+<circle cx="38" cy="38" r="33" fill="none" stroke-width="9" style="stroke: var(--track)"></circle>
+<circle cx="38" cy="38" r="33" fill="none" stroke="url(#gMain)" stroke-width="9" stroke-linecap="round" style="stroke-dasharray: 207.35; stroke-dashoffset: {{sum.off}}; opacity: {{sum.op}}; transition: stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1), opacity .2s"></circle>
+</svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums">{{sum.pct}}%</span>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Unbounded', 'Onest', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.01em">{{sum.title}}</span>
+<span style="font-size: 14px; color: var(--text2); line-height: 1.4">{{sum.line}}</span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--text3)"><path d="M9 18l6-6-6-6"></path></svg>
+</button>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2)">{{g.name}}</h2>
+<span style="font-size: 13px; color: var(--text3); font-variant-numeric: tabular-nums">{{g.summary}}</span>
+</div>
+<sc-for list="{{g.tasks}}" as="t" hint-placeholder-count="2">
+<div class="glass" style="background: radial-gradient(120% 170% at 0% 0%, {{t.tint}}, transparent 58%), var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 26px; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 14px; flex: none; display: flex; align-items: center; justify-content: center; background: {{t.tint}}; color: {{t.color}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+</div>
+<sc-if value="{{t.canLog}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{t.openLog}}" aria-label="{{t.logLabel}}" style="flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; border-radius: 12px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--text)">{{t.title}}</span>
+<span style="font-size: 13px; color: var(--text2); font-variant-numeric: tabular-nums">{{t.meta}}</span>
+<span style="display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--accentText)">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+Записати кількість
+</span>
+</button>
+</sc-if>
+<sc-if value="{{t.noLog}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.3; color: {{t.titleColor}}; text-decoration: {{t.deco}}; transition: color .2s">{{t.title}}</span>
+<span style="font-size: 13px; color: var(--text2); font-variant-numeric: tabular-nums">{{t.meta}}</span>
+</div>
+</sc-if>
+<sc-if value="{{t.showCheck}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{t.toggle}}" aria-label="{{t.checkLabel}}" aria-pressed="{{t.pressed}}" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}">
+<span class="check-pop" style="position: relative; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--ringA), var(--accent)); color: var(--onAccent); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px var(--glowSoft)">
+<span class="burst" aria-hidden="true"></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="check-draw" d="M20 6L9 17l-5-5"></path></svg>
+</span>
+</sc-if>
+<sc-if value="{{t.notDone}}" hint-placeholder-val="{{ true }}">
+<span style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ctrl)"></span>
+</sc-if>
+</button>
+</sc-if>
+<sc-if value="{{t.showCount}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; flex: none">
+<button class="step-minus" onClick="{{t.dec}}" disabled="{{t.decDisabled}}" aria-label="{{t.decLabel}}" style="width: 44px; height: 44px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+</button>
+<button onClick="{{t.inc}}" disabled="{{t.incDisabled}}" aria-label="{{t.incLabel}}" style="width: 44px; height: 44px; border-radius: 50%; background: {{t.incBg}}; color: {{t.incColor}}; display: flex; align-items: center; justify-content: center; transition: background .25s, color .25s">
+<sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}">
+<svg class="check-pop" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="check-draw" d="M20 6L9 17l-5-5"></path></svg>
+</sc-if>
+<sc-if value="{{t.notDone}}" hint-placeholder-val="{{ true }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+</sc-if>
+</button>
+</div>
+</sc-if>
+<sc-if value="{{t.editing}}" hint-placeholder-val="{{ false }}">
+<button class="fade-in" onClick="{{t.remove}}" aria-label="{{t.removeLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--dangerSoft); color: var(--danger); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"></path></svg>
+</button>
+</sc-if>
+</div>
+<sc-if value="{{t.isCount}}" hint-placeholder-val="{{ false }}">
+<div style="height: 6px; border-radius: 3px; background: var(--track); overflow: hidden">
+<div style="height: 100%; width: {{t.pct}}%; border-radius: 3px; background: linear-gradient(90deg, var(--ringB), var(--ringA)); box-shadow: 0 0 10px var(--glowSoft); transition: width .5s cubic-bezier(.2,.8,.2,1)"></div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{g.add}}" aria-label="{{g.addLabel}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 16px; border: 1.5px dashed var(--ctrl); color: var(--text2); font-size: 14px; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+Додати ціль
+</button>
+</sc-if>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{noTasks}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 32px 12px 48px">
+<div class="float" aria-hidden="true" style="position: relative; width: 148px; height: 148px; margin-bottom: 2px">
+<svg width="148" height="148" viewBox="0 0 148 148">
+<g class="orbit"><circle cx="74" cy="74" r="70" fill="none" stroke-width="1.2" stroke-dasharray="2 7" style="stroke: var(--ctrl)"></circle><circle cx="74" cy="4" r="4" style="fill: var(--sport)"></circle><circle cx="138" cy="100" r="5" style="fill: var(--work)"></circle><circle cx="18" cy="110" r="3.5" style="fill: var(--health)"></circle></g>
+<circle cx="74" cy="74" r="54" style="fill: var(--accentSoft)"></circle>
+<circle cx="74" cy="74" r="36" fill="url(#gMain)"></circle>
+<circle cx="112" cy="36" r="6" style="fill: var(--study)"></circle>
+</svg>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 57px; top: 57px"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"></path></svg>
+</div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Тут поки порожньо</h2>
+<p style="margin: 0; max-width: 290px; font-size: 15px; line-height: 1.5; color: var(--text2)">Додайте першу ціль, наприклад «30 присідань». Кожна позначка одразу зʼявиться у статистиці.</p>
+<button onClick="{{openSheet}}" style="margin-top: 8px; height: 52px; padding: 0 24px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+Додати ціль
+</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isGoals}}" hint-placeholder-val="{{ false }}">
+<section class="scroll tab-enter" aria-label="Цілі на термін" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; padding: 0 20px calc(116px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: calc(24px + env(safe-area-inset-top))">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 14px; font-weight: 500; color: var(--text2)">На місяці й роки</span>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Цілі</h1>
+</div>
+<div style="display: flex; gap: 8px; flex: none">
+<button class="glass" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg>
+</button>
+<sc-if value="{{hasLongs}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{toggleEdit}}" aria-label="{{editLabel}}" aria-pressed="{{editPressed}}" style="width: 44px; height: 44px; border-radius: 50%; background: {{editBg}}; color: {{editFg}}; border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{editIcon}}"></path></svg>
+</button>
+</sc-if>
+</div>
+</header>
+
+<sc-if value="{{editingLongs}}" hint-placeholder-val="{{ false }}">
+<div class="fade-in" role="status" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--dangerSoft); color: var(--text)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--danger)"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+<span style="font-size: 14px; line-height: 1.45">Натисніть на кошик біля цілі, яка вам не цікава. Прибрану ціль можна повернути.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{hasLongs}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{longKpis}}" as="lk" hint-placeholder-count="3">
+<div class="glass" style="display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border-radius: 20px; background: var(--heroBg), var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow)">
+<span style="font-family: 'Unbounded', 'Onest', sans-serif; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{lk.value}}</span>
+<span style="font-size: 12px; line-height: 1.35; color: var(--text2)">{{lk.label}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{longs}}" as="lg" hint-placeholder-count="2">
+<div class="glass" style="position: relative; overflow: hidden; background: radial-gradient(110% 130% at 100% 0%, var(--accentSoft), transparent 60%), var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="132" height="132" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: -26px; bottom: -30px; color: var(--accentText); opacity: .07; pointer-events: none"><path d="{{lg.icon}}"></path></svg>
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--accentSoft); color: var(--accentText); display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{lg.icon}}"></path></svg>
+</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.3">{{lg.title}}</span>
+<span style="font-size: 13px; color: var(--text2)">{{lg.endText}}</span>
+</div>
+<sc-if value="{{lg.canLog}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{lg.openLog}}" aria-label="{{lg.logLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--accentSoft); color: var(--accentText); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</sc-if>
+<sc-if value="{{lg.editing}}" hint-placeholder-val="{{ false }}">
+<button class="fade-in" onClick="{{lg.remove}}" aria-label="{{lg.removeLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--dangerSoft); color: var(--danger); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"></path></svg>
+</button>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-family: 'Unbounded', 'Onest', sans-serif; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{lg.progress}}</span>
+<span style="font-size: 14px; font-weight: 700; color: var(--accentText); font-variant-numeric: tabular-nums">{{lg.pct}}%</span>
+</div>
+<div role="img" aria-label="{{lg.aria}}" style="position: relative; height: 10px; border-radius: 5px; background: var(--track); overflow: hidden">
+<div style="height: 100%; width: {{lg.pct}}%; border-radius: 5px; background: linear-gradient(90deg, var(--ringB), var(--ringA)); box-shadow: 0 0 12px var(--glowSoft); transition: width .6s cubic-bezier(.2,.8,.2,1)"></div>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{lg.expPct}}%; width: 2px; background: var(--text); opacity: .55"></span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 13px; color: var(--text2)">{{lg.pace}}</span>
+<span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: {{lg.stBg}}; color: {{lg.stFg}}">{{lg.status}}</span>
+</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{openLong}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 16px; border: 1.5px dashed var(--ctrl); color: var(--text2); font-size: 14px; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+Нова ціль на термін
+</button>
+</sc-if>
+<sc-if value="{{hasLongs}}" hint-placeholder-val="{{ true }}">
+<span style="padding: 0 4px; font-size: 12px; color: var(--text3)">Риска на смужці показує, де ви мали б бути сьогодні за графіком.</span>
+</sc-if>
+</div>
+
+<sc-if value="{{noLongs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 24px 12px">
+<div class="float" aria-hidden="true" style="position: relative; width: 148px; height: 148px; margin-bottom: 2px">
+<svg width="148" height="148" viewBox="0 0 148 148">
+<g class="orbit"><circle cx="74" cy="74" r="70" fill="none" stroke-width="1.2" stroke-dasharray="2 7" style="stroke: var(--ctrl)"></circle><circle cx="74" cy="4" r="4" style="fill: var(--sport)"></circle><circle cx="138" cy="100" r="5" style="fill: var(--work)"></circle><circle cx="18" cy="110" r="3.5" style="fill: var(--health)"></circle></g>
+<circle cx="74" cy="74" r="54" style="fill: var(--accentSoft)"></circle>
+<circle cx="74" cy="74" r="36" fill="url(#gMain)"></circle>
+<circle cx="112" cy="36" r="6" style="fill: var(--study)"></circle>
+</svg>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 57px; top: 57px"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12zM12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4z"></path></svg>
+</div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Поки без великих цілей</h2>
+<p style="margin: 0; max-width: 290px; font-size: 15px; line-height: 1.5; color: var(--text2)">Поставте ціль, наприклад «500 км за рік», і записуйте прогрес потроху. Тут буде видно, скільки треба на тиждень, щоб встигнути.</p>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isStats}}" hint-placeholder-val="{{ false }}">
+<section class="scroll tab-enter" aria-label="Статистика" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; padding: 0 20px calc(116px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: calc(24px + env(safe-area-inset-top))">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 14px; font-weight: 500; color: var(--text2)">{{periodCaption}}</span>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Статистика</h1>
+</div>
+<button class="glass" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg>
+</button>
+</header>
+
+<div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line)">
+<span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 3); height: 44px; border-radius: 12px; background: var(--surface2); box-shadow: 0 1px 3px rgba(0,0,0,.12); transform: translateX({{segX}}); transition: transform .32s cubic-bezier(.2,.8,.2,1)"></span>
+<sc-for list="{{segs}}" as="sg" hint-placeholder-count="3">
+<button class="seg {{sg.cls}}" onClick="{{sg.pick}}" aria-pressed="{{sg.pressed}}" style="position: relative; height: 44px; border-radius: 12px; font-size: 15px; font-weight: 600">{{sg.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{statsHas}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 4px">
+<div style="position: relative; width: 248px; height: 248px">
+<span aria-hidden="true" style="position: absolute; inset: 24px; border-radius: 50%; background: radial-gradient(circle, var(--glowSoft), transparent 70%); filter: blur(18px)"></span>
+<svg class="{{big.glow}}" width="248" height="248" viewBox="0 0 248 248" style="transform: rotate(-90deg); overflow: visible" role="img" aria-label="{{big.aria}}">
+<circle cx="124" cy="124" r="96" style="fill: var(--innerDisc)"></circle>
+<circle cx="124" cy="124" r="111" fill="none" stroke-width="24" style="stroke: var(--track)"></circle>
+<circle cx="124" cy="124" r="111" fill="none" stroke="url(#gMain)" stroke-width="24" stroke-linecap="round" style="stroke-dasharray: 697.43; stroke-dashoffset: {{big.off}}; opacity: {{big.op}}; transition: stroke-dashoffset 1.1s cubic-bezier(.22,.8,.24,1), opacity .2s"></circle>
+</svg>
+<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<div style="display: flex; align-items: baseline; font-family: 'Unbounded', 'Onest', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">
+<span style="font-size: 60px; line-height: 1">{{big.pct}}</span><span style="font-size: 28px; color: var(--text2); margin-left: 2px">%</span>
+</div>
+<span style="font-size: 15px; font-weight: 500; color: var(--text2)">{{big.sub}}</span>
+</div>
+<sc-if value="{{confettiOn}}" hint-placeholder-val="{{ false }}">
+<div class="confetti" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{pieces}}" as="pc" hint-placeholder-count="0"><span style="--dx: {{pc.dx}}px; --dy: {{pc.dy}}px; --r: {{pc.r}}deg; --d: {{pc.d}}ms; width: {{pc.w}}px; height: {{pc.h}}px; background: {{pc.c}}; border-radius: {{pc.br}}"></span></sc-for>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{perfect}}" hint-placeholder-val="{{ false }}">
+<div class="fade-in" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--accentSoft); color: var(--accentText); font-size: 14px; font-weight: 700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM5 3v4M3 5h4M19 17v4M17 19h4"></path></svg>
+{{perfectText}}
+</div>
+</sc-if>
+<sc-if value="{{showNote}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; max-width: 300px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--text3)">{{noteText}}</p>
+</sc-if>
+</div>
+
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px 12px 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; padding: 0 6px; font-size: 16px; font-weight: 600">За категоріями</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px" role="img" aria-label="{{c.aria}}">
+<div style="position: relative; width: 64px; height: 64px">
+<svg width="64" height="64" viewBox="0 0 64 64" style="transform: rotate(-90deg)" aria-hidden="true">
+<circle cx="32" cy="32" r="28" fill="none" stroke-width="7" style="stroke: {{c.track}}"></circle>
+<circle cx="32" cy="32" r="28" fill="none" stroke="{{c.grad}}" stroke-width="7" stroke-linecap="round" style="stroke-dasharray: 175.93; stroke-dashoffset: {{c.off}}; opacity: {{c.op}}; transition: stroke-dashoffset 1.1s cubic-bezier(.22,.8,.24,1) .12s, opacity .2s .12s"></circle>
+</svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums">{{c.pct}}</span>
+</div>
+<span style="font-size: 13px; font-weight: 500; color: var(--text2)">{{c.name}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="width: 36px; height: 36px; border-radius: 12px; background: var(--sportBg); color: var(--sport); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.9 1.5 2.8 2.5 2.8z"></path></svg>
+</div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Unbounded', 'Onest', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums">{{st.cur}}</span><span style="font-size: 15px; color: var(--text2)">{{st.curUnit}}</span></div>
+<span style="font-size: 13px; color: var(--text2)">Серія поспіль</span>
+</div>
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="width: 36px; height: 36px; border-radius: 12px; background: var(--workBg); color: var(--work); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"></path></svg>
+</div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Unbounded', 'Onest', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums">{{st.best}}</span><span style="font-size: 15px; color: var(--text2)">{{st.bestUnit}}</span></div>
+<span style="font-size: 13px; color: var(--text2)">Найкращий результат</span>
+</div>
+</div>
+<p style="margin: -6px 0 0; padding: 0 4px; font-size: 13px; line-height: 1.5; color: var(--text3)">День іде в серію, коли виконано всі задачі.</p>
+</sc-if>
+
+<sc-if value="{{statsEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 48px 12px">
+<div class="float" aria-hidden="true" style="position: relative; width: 148px; height: 148px; margin-bottom: 2px">
+<svg width="148" height="148" viewBox="0 0 148 148">
+<g class="orbit"><circle cx="74" cy="74" r="70" fill="none" stroke-width="1.2" stroke-dasharray="2 7" style="stroke: var(--ctrl)"></circle><circle cx="74" cy="4" r="4" style="fill: var(--sport)"></circle><circle cx="138" cy="100" r="5" style="fill: var(--work)"></circle><circle cx="18" cy="110" r="3.5" style="fill: var(--health)"></circle></g>
+<circle cx="74" cy="74" r="54" style="fill: var(--accentSoft)"></circle>
+<circle cx="74" cy="74" r="36" fill="url(#gMain)"></circle>
+<circle cx="112" cy="36" r="6" style="fill: var(--study)"></circle>
+</svg>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 57px; top: 57px"><path d="M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+</div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Даних поки немає</h2>
+<p style="margin: 0; max-width: 290px; font-size: 15px; line-height: 1.5; color: var(--text2)">Додайте ціль на вкладці «Сьогодні» і відмітьте її. Кільця заповняться одразу.</p>
+<button onClick="{{goToday}}" style="margin-top: 8px; height: 52px; padding: 0 24px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700">Перейти до задач</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isWeek}}" hint-placeholder-val="{{ false }}">
+<section class="scroll tab-enter" aria-label="Тиждень" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; padding: 0 20px calc(116px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: calc(24px + env(safe-area-inset-top))">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 14px; font-weight: 500; color: var(--text2)">{{wa.caption}}</span>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Тиждень</h1>
+</div>
+<button class="glass" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg>
+</button>
+</header>
+
+<sc-if value="{{wa.has}}" hint-placeholder-val="{{ true }}">
+<div class="glass" style="background: var(--heroBg), var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 18px">
+<div style="position: relative; width: 104px; height: 104px; flex: none">
+<svg width="104" height="104" viewBox="0 0 104 104" style="transform: rotate(-90deg)" aria-hidden="true">
+<circle cx="52" cy="52" r="45" fill="none" stroke-width="12" style="stroke: var(--track)"></circle>
+<circle cx="52" cy="52" r="45" fill="none" stroke="url(#gMain)" stroke-width="12" stroke-linecap="round" style="stroke-dasharray: 282.74; stroke-dashoffset: {{wa.off}}; transition: stroke-dashoffset 1s cubic-bezier(.22,.8,.24,1)"></circle>
+</svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{wa.avg}}%</span>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<span style="font-size: 15px; font-weight: 600; line-height: 1.35">{{wa.headline}}</span>
+<sc-if value="{{wa.hasDelta}}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: 14px; background: {{wa.deltaBg}}; color: {{wa.deltaFg}}; font-size: 13px; font-weight: 700">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{wa.deltaIcon}}"></path></svg>
+{{wa.deltaText}}
+</span>
+</sc-if>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{wa.kpis}}" as="kp" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; border-radius: 18px; background: var(--surface2)">
+<span style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap">{{kp.value}}</span>
+<span style="font-size: 12px; line-height: 1.35; color: var(--text2)">{{kp.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Цей тиждень і минулий</h2>
+<div aria-hidden="true" style="display: flex; gap: 14px; font-size: 12px; color: var(--text2)">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(180deg, var(--ringA), var(--ringB))"></span>Цей тиждень</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--prevBar)"></span>Минулий</span>
+</div>
+</div>
+<div role="img" aria-label="{{wa.cmpAria}}" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; height: 132px">
+<sc-for list="{{wa.cmp}}" as="cb" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; height: 100%">
+<div style="display: flex; align-items: flex-end; gap: 3px; height: 100px">
+<div style="width: 11px; height: {{cb.ph}}px; border-radius: 4px; background: var(--prevBar); transition: height .5s cubic-bezier(.2,.8,.2,1)"></div>
+<div style="width: 11px; height: {{cb.h}}px; border-radius: 4px; background: {{cb.bg}}; transition: height .5s cubic-bezier(.2,.8,.2,1)"></div>
+</div>
+<span style="font-size: 12px; font-weight: {{cb.weight}}; color: {{cb.color}}">{{cb.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Категорії по днях</h2>
+<div aria-hidden="true" style="display: grid; grid-template-columns: 72px repeat(7, minmax(0, 1fr)); gap: 4px">
+<span></span>
+<sc-for list="{{wa.dayLabels}}" as="dl" hint-placeholder-count="7"><span style="text-align: center; font-size: 12px; font-weight: 600; color: {{dl.color}}">{{dl.label}}</span></sc-for>
+</div>
+<sc-for list="{{wa.heat}}" as="hr" hint-placeholder-count="4">
+<div role="img" aria-label="{{hr.aria}}" style="display: grid; grid-template-columns: 72px repeat(7, minmax(0, 1fr)); gap: 4px; align-items: center">
+<span style="font-size: 13px; color: var(--text2)">{{hr.name}}</span>
+<sc-for list="{{hr.cells}}" as="hc" hint-placeholder-count="7">
+<span style="position: relative; height: 30px; border-radius: 8px; background: var(--calTrack); overflow: hidden"><span style="position: absolute; inset: 0; border-radius: 8px; background: {{hr.color}}; opacity: {{hc.op}}"></span></span>
+</sc-for>
+</div>
+</sc-for>
+<span style="font-size: 12px; color: var(--text3)">Чим яскравіша клітинка, тим більше виконано того дня.</span>
+</div>
+
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 6px; font-size: 16px; font-weight: 600">Динаміка категорій</h2>
+<sc-for list="{{wa.trends}}" as="tr" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: {{tr.tint}}; color: {{tr.color}}; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tr.icon}}"></path></svg>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">{{tr.name}}</span>
+<span style="font-size: 13px; color: var(--text2)">{{tr.sub}}</span>
+</span>
+<span style="flex: none; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums">{{tr.now}}</span>
+<span style="flex: none; width: 56px; text-align: right; font-size: 13px; font-weight: 700; color: {{tr.deltaColor}}">{{tr.delta}}</span>
+</div>
+</sc-for>
+</div>
+
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Висновки тижня</h2>
+<sc-for list="{{wa.insights}}" as="ins" hint-placeholder-count="3">
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: {{ins.tint}}; color: {{ins.color}}; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ins.icon}}"></path></svg>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 1px">
+<span style="font-size: 15px; font-weight: 600">{{ins.title}}</span>
+<span style="font-size: 13px; line-height: 1.45; color: var(--text2)">{{ins.text}}</span>
+</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{wa.none}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 48px 12px">
+<div class="float" aria-hidden="true" style="position: relative; width: 148px; height: 148px; margin-bottom: 2px">
+<svg width="148" height="148" viewBox="0 0 148 148">
+<g class="orbit"><circle cx="74" cy="74" r="70" fill="none" stroke-width="1.2" stroke-dasharray="2 7" style="stroke: var(--ctrl)"></circle><circle cx="74" cy="4" r="4" style="fill: var(--sport)"></circle><circle cx="138" cy="100" r="5" style="fill: var(--work)"></circle><circle cx="18" cy="110" r="3.5" style="fill: var(--health)"></circle></g>
+<circle cx="74" cy="74" r="54" style="fill: var(--accentSoft)"></circle>
+<circle cx="74" cy="74" r="36" fill="url(#gMain)"></circle>
+<circle cx="112" cy="36" r="6" style="fill: var(--study)"></circle>
+</svg>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 57px; top: 57px"><path d="M22 7l-8.5 8.5-5-5L2 17M16 7h6v6"></path></svg>
+</div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Аналіз ще попереду</h2>
+<p style="margin: 0; max-width: 290px; font-size: 15px; line-height: 1.5; color: var(--text2)">Відмічайте цілі хоча б два дні, і тут зʼявиться порівняння днів, категорій і висновки.</p>
+<button onClick="{{goToday}}" style="margin-top: 8px; height: 52px; padding: 0 24px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700">До цілей на сьогодні</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isHistory}}" hint-placeholder-val="{{ false }}">
+<section class="scroll tab-enter" aria-label="Історія" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; padding: 0 20px calc(116px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: calc(24px + env(safe-area-inset-top))">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 14px; font-weight: 500; color: var(--text2)">Календар і графіки</span>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Історія</h1>
+</div>
+<button class="glass" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg>
+</button>
+</header>
+
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 12px 12px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding-left: 6px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">{{cal.title}}</h2>
+<div style="display: flex; gap: 4px">
+<button class="step-minus" onClick="{{cal.prev}}" disabled="{{cal.prevDis}}" aria-label="Попередній місяць" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+</button>
+<button class="step-minus" onClick="{{cal.next}}" disabled="{{cal.nextDis}}" aria-label="Наступний місяць" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+</button>
+</div>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-top: 2px">
+<sc-for list="{{weekNames}}" as="wn" hint-placeholder-count="7"><span style="text-align: center; font-size: 12px; font-weight: 600; color: var(--text3); padding: 4px 0">{{wn}}</span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<sc-for list="{{cal.cells}}" as="c" hint-placeholder-count="35">
+<sc-if value="{{c.blank}}" hint-placeholder-val="{{ false }}"><span style="height: 44px"></span></sc-if>
+<sc-if value="{{c.real}}" hint-placeholder-val="{{ true }}">
+<button class="cal {{c.cls}}" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="position: relative; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: background .2s">
+<svg width="36" height="36" viewBox="0 0 36 36" style="position: absolute; left: 50%; top: 50%; margin: -18px 0 0 -18px; transform: rotate(-90deg)" aria-hidden="true">
+<circle cx="18" cy="18" r="15.5" stroke="none" style="fill: var(--fullBg); opacity: {{c.discOp}}"></circle>
+<circle cx="18" cy="18" r="15.5" fill="none" stroke-width="3" style="stroke: var(--calTrack); opacity: {{c.trackOp}}"></circle>
+<circle cx="18" cy="18" r="15.5" fill="none" stroke-width="3" stroke-linecap="round" style="stroke: var(--accent); stroke-dasharray: 97.39; stroke-dashoffset: {{c.off}}; opacity: {{c.ringOp}}"></circle>
+</svg>
+<span class="num" style="position: relative; font-size: 13px; font-variant-numeric: tabular-nums">{{c.day}}</span>
+</button>
+</sc-if>
+</sc-for>
+</div>
+<div style="display: flex; gap: 16px; padding: 8px 6px 0; font-size: 13px; color: var(--text2)">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--accent)"></span>Усі задачі</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); border-right-color: var(--calTrack); border-bottom-color: var(--calTrack)"></span>Частково</span>
+</div>
+</div>
+
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">{{sel.title}}</h2>
+<span style="font-size: 13px; color: var(--text2)">{{sel.sub}}</span>
+</div>
+<sc-if value="{{sel.has}}" hint-placeholder-val="{{ true }}"><span style="flex: none; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums">{{sel.pct}}%</span></sc-if>
+</div>
+<sc-if value="{{sel.has}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{sel.cats}}" as="sc" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 76px; flex: none; font-size: 13px; color: var(--text2)">{{sc.name}}</span>
+<div style="flex: 1; height: 8px; border-radius: 4px; background: var(--calTrack); overflow: hidden"><div style="height: 100%; width: {{sc.w}}%; border-radius: 4px; background: {{sc.color}}; transition: width .45s cubic-bezier(.2,.8,.2,1)"></div></div>
+<span style="width: 40px; flex: none; text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{sc.val}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{sel.none}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--surface2); color: var(--text2); display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 600">{{sel.emptyTitle}}</span>
+<span style="font-size: 13px; line-height: 1.45; color: var(--text2)">{{sel.emptyText}}</span>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{chartsHas}}" hint-placeholder-val="{{ true }}">
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Останні 7 днів</h2>
+<span style="font-size: 13px; color: var(--text2)">Середнє <strong style="color: var(--text); font-weight: 700">{{wkAvg}}%</strong></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; height: 150px" role="img" aria-label="{{wkAria}}">
+<sc-for list="{{wk}}" as="b" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%">
+<span style="font-size: 12px; font-weight: 600; color: var(--text2); font-variant-numeric: tabular-nums">{{b.val}}</span>
+<div style="width: 26px; height: {{b.h}}px; border-radius: 8px; background: {{b.bg}}; transition: height .5s cubic-bezier(.2,.8,.2,1)"></div>
+<span style="font-size: 12px; font-weight: {{b.weight}}; color: {{b.color}}">{{b.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Останні 30 днів</h2>
+<span style="font-size: 13px; color: var(--text2)">Середнє <strong style="color: var(--text); font-weight: 700">{{mo.avg}}%</strong></span>
+</div>
+<div style="position: relative; padding-left: 38px">
+<svg width="100%" height="120" viewBox="0 0 274 120" preserveAspectRatio="none" role="img" aria-label="{{mo.aria}}" style="display: block; overflow: visible">
+<line x1="0" y1="10" x2="274" y2="10" stroke-width="1" stroke-dasharray="3 5" style="stroke: var(--calTrack)"></line>
+<line x1="0" y1="60" x2="274" y2="60" stroke-width="1" stroke-dasharray="3 5" style="stroke: var(--calTrack)"></line>
+<line x1="0" y1="110" x2="274" y2="110" stroke-width="1" style="stroke: var(--calTrack)"></line>
+<path d="{{mo.area}}" fill="url(#gArea)" stroke="none"></path>
+<path d="{{mo.line}}" fill="none" stroke="url(#gMain)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="{{mo.lx}}" cy="{{mo.ly}}" r="5" stroke-width="3" style="fill: var(--surface); stroke: var(--ringB)"></circle>
+</svg>
+<span aria-hidden="true" style="position: absolute; left: 0; top: 2px; font-size: 12px; line-height: 16px; color: var(--text3)">100%</span>
+<span aria-hidden="true" style="position: absolute; left: 0; top: 52px; font-size: 12px; line-height: 16px; color: var(--text3)">50%</span>
+</div>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; padding-left: 38px; font-size: 12px; color: var(--text3)">
+<span>{{mo.l0}}</span><span>{{mo.l1}}</span><span style="color: var(--accentText); font-weight: 700">Сьогодні</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{chartsEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: var(--accentSoft); color: var(--accentText); display: flex; align-items: center; justify-content: center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"></path></svg>
+</div>
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">Графіки зʼявляться згодом</h2>
+<p style="margin: 0; max-width: 270px; font-size: 14px; line-height: 1.5; color: var(--text2)">Відмічайте задачі щодня. Перший стовпчик тижневого графіка додасться вже сьогодні.</p>
+<button onClick="{{goToday}}" style="margin-top: 4px; height: 48px; padding: 0 22px; border-radius: 14px; background: var(--accent); color: var(--onAccent); font-size: 15px; font-weight: 700">До задач на сьогодні</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<nav aria-label="Основні розділи" style="position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 72px; padding: 8px 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 28px; background: var(--bar); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid var(--line); box-shadow: var(--barShadow)">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<button class="tab-btn {{tb.cls}}" onClick="{{tb.go}}" aria-current="{{tb.current}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 56px; border-radius: 20px">
+<span class="ic" style="width: 48px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tb.icon}}"></path></svg>
+</span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap">{{tb.label}}</span>
+</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div class="toast-in" role="status" style="position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 16px; right: 16px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 20px; background: var(--surface2); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0,0,0,.28)">
+<div style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--accent); color: var(--onAccent); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM5 3v4M3 5h4M19 17v4M17 19h4"></path></svg>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 700">День закрито</span>
+<span style="font-size: 13px; color: var(--text2)">{{toastText}}</span>
+</div>
+<button onClick="{{goStats}}" style="flex: none; height: 44px; padding: 0 14px; border-radius: 14px; background: var(--accentSoft); color: var(--accentText); font-size: 14px; font-weight: 700">Статистика</button>
+</div>
+</sc-if>
+
+<sc-if value="{{undoOn}}" hint-placeholder-val="{{ false }}">
+<div class="toast-up" role="status" style="position: absolute; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 20px; background: var(--toast); color: var(--toastText); box-shadow: 0 12px 32px rgba(0,0,0,.3)">
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.4">{{undoText}}</span>
+<button onClick="{{undoRemove}}" style="flex: none; height: 44px; padding: 0 16px; border-radius: 14px; font-size: 14px; font-weight: 700; color: var(--toastAction)">Повернути</button>
+</div>
+</sc-if>
+
+<sc-if value="{{logOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<button class="fade-in" onClick="{{closeLog}}" aria-label="Закрити" style="position: absolute; inset: 0; width: 100%; height: 100%; background: var(--overlay); transform: none"></button>
+<form class="sheet-in" role="dialog" aria-label="{{log.dialogLabel}}" onSubmit="{{saveLog}}" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--solid); box-shadow: 0 -12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--calTrack)"></span>
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: {{log.tint}}; color: {{log.color}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{log.icon}}"></path></svg>
+</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 20px; font-weight: 700">{{log.title}}</h2>
+<span style="font-size: 14px; color: var(--text2); font-variant-numeric: tabular-nums">{{log.now}}</span>
+</div>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 16px; background: var(--surface2)">
+<span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 2); height: 40px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.14); transform: translateX({{log.modeX}}); transition: transform .3s cubic-bezier(.2,.8,.2,1)"></span>
+<sc-for list="{{log.modes}}" as="lm" hint-placeholder-count="2">
+<button type="button" class="seg {{lm.cls}}" onClick="{{lm.pick}}" aria-pressed="{{lm.pressed}}" style="position: relative; height: 40px; border-radius: 12px; font-size: 15px; font-weight: 600">{{lm.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="logAmount" style="font-size: 13px; font-weight: 600; color: var(--text2)">{{log.fieldLabel}}</label>
+<div style="display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface2)">
+<input id="logAmount" type="text" inputMode="numeric" pattern="[0-9]*" value="{{log.val}}" onChange="{{log.setVal}}" placeholder="0" maxLength="5" autoComplete="off" style="flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--text); font-family: 'Unbounded', 'Onest', sans-serif; font-size: 28px; font-weight: 700; outline: none; font-variant-numeric: tabular-nums">
+<span style="flex: none; font-size: 15px; color: var(--text2)">{{log.unit}}</span>
+</div>
+</div>
+<div role="group" aria-label="Швидкий вибір" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{log.quick}}" as="q" hint-placeholder-count="3">
+<button type="button" onClick="{{q.pick}}" style="height: 44px; border-radius: 12px; background: var(--surface2); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">{{q.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 18px; background: var(--accentSoft)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-size: 14px; font-weight: 600">{{log.preview}}</span>
+<span style="font-size: 14px; font-weight: 700; color: var(--accentText); font-variant-numeric: tabular-nums">{{log.previewPct}}%</span>
+</div>
+<div style="height: 6px; border-radius: 3px; background: var(--track); overflow: hidden"><div style="height: 100%; width: {{log.previewPct}}%; border-radius: 3px; background: linear-gradient(90deg, var(--ringB), var(--ringA)); transition: width .3s ease-out"></div></div>
+<sc-if value="{{log.over}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: var(--text2)">Це більше за мету, тож ціль буде виконана повністю.</span></sc-if>
+</div>
+<button type="submit" class="step-minus" disabled="{{log.invalid}}" style="height: 52px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700">Зберегти</button>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{longSheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<button class="fade-in" onClick="{{closeLong}}" aria-label="Закрити" style="position: absolute; inset: 0; width: 100%; height: 100%; background: var(--overlay); transform: none"></button>
+<form class="sheet-in scroll" role="dialog" aria-label="Ціль на термін" onSubmit="{{saveLong}}" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 790px; overflow-y: auto; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--solid); box-shadow: 0 -12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="align-self: center; flex: none; width: 40px; height: 5px; border-radius: 3px; background: var(--calTrack)"></span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Ціль на термін</h2>
+<span style="font-size: 14px; line-height: 1.45; color: var(--text2)">Загальна кількість, яку ви набиратимете потроху.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="longName" style="font-size: 13px; font-weight: 600; color: var(--text2)">Назва</label>
+<input id="longName" type="text" value="{{lf.title}}" onChange="{{lf.setTitle}}" placeholder="Наприклад, пробігти за рік" maxLength="40" autoComplete="off" style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; outline-color: var(--accent)">
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="longTotal" style="font-size: 13px; font-weight: 600; color: var(--text2)">Загальна кількість</label>
+<input id="longTotal" type="text" inputMode="numeric" pattern="[0-9]*" value="{{lf.total}}" onChange="{{lf.setTotal}}" placeholder="500" maxLength="6" autoComplete="off" style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font-family: 'Unbounded', 'Onest', sans-serif; font-size: 18px; font-weight: 700; outline-color: var(--accent)">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="longUnit" style="font-size: 13px; font-weight: 600; color: var(--text2)">Одиниця</label>
+<input id="longUnit" type="text" value="{{lf.unit}}" onChange="{{lf.setUnit}}" placeholder="км" maxLength="14" autoComplete="off" style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; outline-color: var(--accent)">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: var(--text2)">Термін</span>
+<div role="group" aria-label="Термін" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{lf.periods}}" as="pp" hint-placeholder-count="4">
+<button type="button" onClick="{{pp.pick}}" aria-pressed="{{pp.pressed}}" style="height: 44px; border-radius: 12px; font-size: 14px; font-weight: 600; background: {{pp.bg}}; color: {{pp.fg}}; box-shadow: inset 0 0 0 1.5px {{pp.ring}}">{{pp.label}}</button>
+</sc-for>
+</div>
+<label for="longDate" style="margin-top: 4px; font-size: 13px; color: var(--text2)">Або своя дата завершення</label>
+<input id="longDate" type="date" value="{{lf.date}}" min="{{lf.minDate}}" onChange="{{lf.setDate}}" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; color-scheme: {{lf.scheme}}; outline-color: var(--accent)">
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 18px; background: var(--accentSoft)">
+<span style="font-size: 14px; font-weight: 600">{{lf.preview}}</span>
+<span style="font-size: 13px; color: var(--text2)">{{lf.previewPace}}</span>
+</div>
+<button type="submit" class="step-minus" disabled="{{lf.invalid}}" style="flex: none; height: 52px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700">Створити ціль</button>
+<button type="button" onClick="{{closeLong}}" style="flex: none; height: 52px; border-radius: 16px; border: 1px solid var(--line); font-size: 16px; font-weight: 600; color: var(--text)">Скасувати</button>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<button class="fade-in" onClick="{{closeSheet}}" aria-label="Закрити" style="position: absolute; inset: 0; width: 100%; height: 100%; background: var(--overlay); transform: none"></button>
+<div class="sheet-in scroll" role="dialog" aria-label="Нова ціль" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 790px; overflow-y: auto; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--solid); box-shadow: 0 -12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="align-self: center; flex: none; width: 40px; height: 5px; border-radius: 3px; background: var(--calTrack)"></span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Нова ціль</h2>
+<span style="font-size: 14px; line-height: 1.45; color: var(--text2)">Оберіть категорію, а тоді готову ціль або створіть свою.</span>
+</div>
+<div role="group" aria-label="Категорія" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="4">
+<button onClick="{{ch.pick}}" aria-pressed="{{ch.pressed}}" style="height: 44px; border-radius: 12px; font-size: 14px; font-weight: 600; background: {{ch.bg}}; color: {{ch.fg}}; box-shadow: inset 0 0 0 1.5px {{ch.ring}}; transition: background .2s, box-shadow .2s">{{ch.name}}</button>
+</sc-for>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 16px; background: var(--surface2)">
+<span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 2); height: 40px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.14); transform: translateX({{modeX}}); transition: transform .3s cubic-bezier(.2,.8,.2,1)"></span>
+<sc-for list="{{modes}}" as="md" hint-placeholder-count="2">
+<button class="seg {{md.cls}}" onClick="{{md.pick}}" aria-pressed="{{md.pressed}}" style="position: relative; height: 40px; border-radius: 12px; font-size: 15px; font-weight: 600">{{md.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{modePresets}}" hint-placeholder-val="{{ true }}">
+<div class="fade-in" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{presets}}" as="pr" hint-placeholder-count="4">
+<button class="step-minus" onClick="{{pr.add}}" disabled="{{pr.added}}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 12px; border-radius: 18px; background: var(--surface2); text-align: left">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: {{pr.tint}}; color: {{pr.color}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pr.icon}}"></path></svg>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 600">{{pr.title}}</span>
+<span style="font-size: 13px; color: var(--text2)">{{pr.meta}}</span>
+</span>
+<span style="flex: none; font-size: 13px; font-weight: 700; color: {{pr.stateColor}}">{{pr.stateText}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{modeCustom}}" hint-placeholder-val="{{ false }}">
+<form class="fade-in" onSubmit="{{submitCustom}}" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="goalName" style="font-size: 13px; font-weight: 600; color: var(--text2)">Назва цілі</label>
+<input id="goalName" type="text" value="{{form.title}}" onChange="{{setTitle}}" placeholder="Наприклад, гітара" maxLength="40" autoComplete="off" style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; outline-color: var(--accent)">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: var(--text2)">Як відмічати</span>
+<div role="group" aria-label="Як відмічати" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="2">
+<button type="button" onClick="{{k.pick}}" aria-pressed="{{k.pressed}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 10px 14px; border-radius: 14px; text-align: left; background: {{k.bg}}; box-shadow: inset 0 0 0 1.5px {{k.ring}}; transition: background .2s, box-shadow .2s">
+<span style="font-size: 15px; font-weight: 700; color: {{k.fg}}">{{k.label}}</span>
+<span style="font-size: 13px; color: var(--text2)">{{k.hint}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{form.isCount}}" hint-placeholder-val="{{ false }}">
+<div class="fade-in" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: var(--text2)">Мета на день</span>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" class="step-minus" onClick="{{form.dec}}" disabled="{{form.decDis}}" aria-label="Зменшити мету" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+</button>
+<span aria-live="polite" style="min-width: 64px; text-align: center; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums">{{form.target}}</span>
+<button type="button" onClick="{{form.inc}}" aria-label="Збільшити мету" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--accentSoft); color: var(--accentText); display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+<label for="goalUnit" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Одиниця</label>
+<input id="goalUnit" type="text" value="{{form.unit}}" onChange="{{setUnit}}" placeholder="разів" maxLength="14" autoComplete="off" style="flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; outline-color: var(--accent)">
+</div>
+</div>
+</sc-if>
+<button type="submit" class="step-minus" disabled="{{form.invalid}}" style="height: 52px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700">{{form.submitLabel}}</button>
+</form>
+</sc-if>
+
+<button onClick="{{closeSheet}}" style="flex: none; height: 52px; border-radius: 16px; border: 1px solid var(--line); font-size: 16px; font-weight: 600; color: var(--text)">Скасувати</button>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script src="./preact.min.js"></script>
+<script src="./engine.js"></script>
+<script src="./app.js"></script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js'); }); }
+</script>
+</body>
+</html>

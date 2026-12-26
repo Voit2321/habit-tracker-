@@ -1,0 +1,722 @@
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    const p = this.props || {};
+    this.I = {
+      dumbbell: 'M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11',
+      activity: 'M22 12h-4l-3 9L9 3l-3 9H2',
+      droplet: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z',
+      wind: 'M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2',
+      book: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z',
+      chat: 'M7.9 20A9 9 0 1 0 4 16.1L2 22z',
+      mail: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM22 7l-10 6L2 7',
+      file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8',
+      list: 'M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8',
+      moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z',
+      sun: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4',
+      today: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM8.5 12l2.5 2.5 4.5-5',
+      stats: 'M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z',
+      cal: 'M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18',
+      briefcase: 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM2 12h20',
+      heart: 'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z',
+      timer: 'M10 2h4M12 14l3-3M12 22a8 8 0 1 0 0-16a8 8 0 1 0 0 16z',
+      target: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12zM12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4z',
+      code: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
+      pen: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+      leaf: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6',
+      pin: 'M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+      ban: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM4.9 4.9l14.2 14.2',
+      trend: 'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',
+      down: 'M22 17l-8.5-8.5-5 5L2 7M16 17h6v-6',
+      flat: 'M5 12h14',
+      trophy: 'M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z',
+      sparkle: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM5 3v4M3 5h4M19 17v4M17 19h4'
+    };
+    this.CAT_ICON = { sport: 'dumbbell', work: 'briefcase', study: 'book', health: 'heart' };
+    this.cid = 0;
+    this.CATS = { sport: 'Спорт', work: 'Робота', study: 'Навчання', health: 'Здоровʼя' };
+    this.ORDER = ['sport', 'work', 'study', 'health'];
+    this.WD = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', 'Пʼятниця', 'Субота'];
+    this.WS = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    this.MG = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+    this.MN = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+    this.MS = ['січ.', 'лют.', 'бер.', 'квіт.', 'трав.', 'черв.', 'лип.', 'серп.', 'вер.', 'жовт.', 'лист.', 'груд.'];
+    this.C_BIG = 697.43; this.C_CAT = 175.93; this.C_SUM = 207.35; this.C_CAL = 97.39;
+    const n = new Date();
+    this.today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    this.BACK = 400;
+    this.STORE = 'habit-tracker-v1';
+    const saved = this.load();
+    this.history = saved && saved.history ? saved.history : {};
+    let savedTasks = saved && Array.isArray(saved.tasks) ? saved.tasks : null;
+    if (saved && savedTasks && saved.date !== this.key(this.today)) {
+      const past = this.todayData(savedTasks);
+      if (past.has && saved.date) this.history[saved.date] = past;
+      savedTasks = savedTasks.map((t) => this.resetTask(t));
+    }
+    this.pieces = this.buildConfetti();
+    this.reduce = false; this.timers = []; this.raf = 0; this.toastT = 0;
+    const startTab = p.startTab || 'today';
+    this.state = {
+      tab: startTab, theme: (saved && saved.theme) || 'dark', period: 'day',
+      tasks: savedTasks || this.defaultTasks().map((t) => this.resetTask(t)),
+      ringReady: startTab !== 'stats', shownPct: startTab === 'stats' ? 0 : null, confettiOn: false,
+      editing: false, undo: null, logId: null, logKind: 'task', logMode: 'add', logVal: '',
+      longs: saved && Array.isArray(saved.longs) ? saved.longs : [], longSheet: false, lform: this.freshLong(),
+      sheet: false, toast: false, sheetCat: 'sport', sheetMode: 'presets', form: this.freshForm(),
+      viewY: this.today.getFullYear(), viewM: this.today.getMonth(), selT: this.today.getTime()
+    };
+  }
+
+  resetTask(t) { const c = Object.assign({}, t); if (c.kind === 'count') c.value = 0; else c.done = false; return c; }
+  load() { try { const raw = localStorage.getItem(this.STORE); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+  save() {
+    try {
+      const s = this.state;
+      localStorage.setItem(this.STORE, JSON.stringify({ v: 1, date: this.key(this.today), tasks: s.tasks, longs: s.longs, theme: s.theme, history: this.history }));
+    } catch (e) {}
+    const bg = this.state.theme === 'light' ? '#F4F4FA' : '#0C0D1A';
+    document.documentElement.style.background = bg;
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', bg);
+  }
+  componentDidMount() {
+    this.save();
+    this.onVis = () => { if (document.visibilityState === 'visible') { const n = new Date(); if (this.key(n) !== this.key(this.today)) location.reload(); } };
+    document.addEventListener('visibilitychange', this.onVis);
+    try {
+      this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.reduce = this.mq.matches;
+      this.onMq = (e) => { this.reduce = e.matches; if (e.matches) this.stopMotion(); };
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.onMq); else this.mq.addListener(this.onMq);
+    } catch (e) { this.reduce = false; }
+    if (this.state.tab === 'stats') {
+      if (this.reduce) this.setState({ ringReady: true, shownPct: null });
+      else this.later(() => this.fillRings(0), 120);
+    }
+  }
+
+  componentWillUnmount() {
+    this.clearTimers(); clearTimeout(this.toastT); clearTimeout(this.undoT);
+    if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.raf);
+    try { if (this.mq) { if (this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq); else this.mq.removeListener(this.onMq); } } catch (e) {}
+  }
+
+  componentDidUpdate(prev) {
+    this.save();
+    if (!prev || typeof prev !== 'object') return;
+    const p = this.props || {};
+    if (!!prev.emptyDemo !== !!p.emptyDemo) {
+      this.history = this.buildHistory(!!p.emptyDemo);
+      this.setState({ longs: p.emptyDemo ? [] : this.defaultLongs(), tasks: p.emptyDemo ? [] : this.defaultTasks(), toast: false, sheet: false, viewY: this.today.getFullYear(), viewM: this.today.getMonth(), selT: this.today.getTime() });
+    }
+    if ((prev.theme || 'dark') !== (p.theme || 'dark')) this.setState({ theme: p.theme || 'dark' });
+    if ((prev.startTab || 'today') !== (p.startTab || 'today')) this.setTab(p.startTab || 'today');
+  }
+
+  defaultTasks() {
+    return [
+      { id: 'squat', title: 'Присідання', cat: 'sport', icon: 'dumbbell', kind: 'count', target: 30, step: 5, unit: 'разів', value: 15 },
+      { id: 'run', title: 'Ранкова пробіжка', cat: 'sport', icon: 'activity', kind: 'check', done: true, note: '3 км' },
+      { id: 'mail', title: 'Розібрати пошту', cat: 'work', icon: 'mail', kind: 'check', done: true, note: '15 хв' },
+      { id: 'report', title: 'Звіт по проєкту', cat: 'work', icon: 'file', kind: 'check', done: false, note: 'До 18:00' },
+      { id: 'lecture', title: 'Лекція з алгоритмів', cat: 'study', icon: 'book', kind: 'check', done: true, note: '9:00' },
+      { id: 'english', title: 'Англійська', cat: 'study', icon: 'chat', kind: 'check', done: false, note: '30 хв' },
+      { id: 'water', title: 'Вода', cat: 'health', icon: 'droplet', kind: 'count', target: 8, step: 1, unit: 'склянок', value: 8 },
+      { id: 'meditate', title: 'Медитація', cat: 'health', icon: 'wind', kind: 'check', done: true, note: '10 хв' }
+    ];
+  }
+
+  defaultLongs() {
+    const t = this.today.getTime(), D = 86400000;
+    return [
+      { id: 'L1', title: 'Пробігти 500 км за рік', icon: 'activity', total: 500, value: 186, unit: 'км', start: t - 120 * D, end: t + 245 * D },
+      { id: 'L2', title: 'Прочитати 24 книги', icon: 'book', total: 24, value: 7, unit: 'книг', start: t - 150 * D, end: t + 215 * D },
+      { id: 'L3', title: 'Вивчити 1000 англійських слів', icon: 'chat', total: 1000, value: 340, unit: 'слів', start: t - 60 * D, end: t + 122 * D }
+    ];
+  }
+  freshLong() { return { title: '', total: '', unit: '', period: 'year', date: '' }; }
+  setLong(patch) { this.setState({ lform: Object.assign({}, this.state.lform, patch) }); }
+  iso(d) { const z = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+  fmtNum(n) { return n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10).replace('.', ','); }
+  longEnd(f) {
+    if (f.period === 'custom' && /^\d{4}-\d{2}-\d{2}$/.test(f.date)) { const a = f.date.split('-').map(Number); const d = new Date(a[0], a[1] - 1, a[2]); if (d.getTime() > this.today.getTime()) return d; }
+    const months = { m1: 1, m3: 3, m6: 6, year: 12 }[f.period] || 12;
+    return new Date(this.today.getFullYear(), this.today.getMonth() + months, this.today.getDate());
+  }
+  dateText(d) { return d.getDate() + ' ' + this.MG[d.getMonth()] + ' ' + d.getFullYear(); }
+  saveLong(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = this.state.lform, title = (f.title || '').trim(), total = parseInt(f.total, 10);
+    if (!title || !(total > 0)) return;
+    const g = { id: 'L' + (++this.cid) + '-' + Date.now(), title, icon: 'target', total, value: 0, unit: (f.unit || '').trim() || 'разів', start: this.today.getTime(), end: this.longEnd(f).getTime() };
+    this.setState({ longs: this.state.longs.concat([g]), longSheet: false, lform: this.freshLong() });
+  }
+  removeLong(id) {
+    const idx = this.state.longs.findIndex((g) => g.id === id);
+    if (idx < 0) return;
+    const item = this.state.longs[idx], longs = this.state.longs.filter((g) => g.id !== id);
+    clearTimeout(this.undoT);
+    this.undoT = setTimeout(() => this.setState({ undo: null }), 5000);
+    this.setState({ longs, undo: { kind: 'long', item, idx }, editing: longs.length ? this.state.editing : false });
+  }
+  longVM(g) {
+    const D = 86400000, todayT = this.today.getTime();
+    const f = Math.min(1, g.value / g.total), period = Math.max(1, Math.round((g.end - g.start) / D));
+    const left = Math.max(0, Math.round((g.end - todayT) / D)), elapsed = Math.min(period, period - left);
+    const expected = g.total * elapsed / period, rem = Math.max(0, g.total - g.value);
+    let pace;
+    if (f >= 1) pace = 'Можна поставити нову, більшу ціль';
+    else if (left === 0) pace = 'Термін завершився';
+    else { const pw = rem / (left / 7); pace = pw >= 1 || left < 31 ? 'Щоб встигнути: ≈' + this.fmtNum(pw) + ' ' + g.unit + ' на тиждень' : 'Щоб встигнути: ≈' + this.fmtNum(rem / (left / 30.4)) + ' ' + g.unit + ' на місяць'; }
+    const ahead = g.value >= expected;
+    const status = f >= 1 ? 'Досягнуто' : left === 0 ? 'Не встигли' : ahead ? 'За графіком' : 'Трохи відстаєте';
+    const good = f >= 1 || (left > 0 && ahead);
+    return {
+      title: g.title, icon: this.I[g.icon] || this.I.target, pct: Math.round(f * 100), expPct: Math.min(100, Math.round((expected / g.total) * 100)),
+      progress: g.value + ' з ' + g.total + ' ' + g.unit,
+      endText: 'До ' + this.dateText(new Date(g.end)) + ' · ще ' + left + ' ' + this.pl(left, 'день', 'дні', 'днів'),
+      pace, status, stBg: good ? 'var(--upBg)' : 'var(--dangerSoft)', stFg: good ? 'var(--up)' : 'var(--danger)',
+      aria: g.title + ': ' + g.value + ' з ' + g.total + ' ' + g.unit + ', ' + Math.round(f * 100) + '%. ' + status,
+      editing: this.state.editing, canLog: !this.state.editing,
+      openLog: () => this.setState({ logId: g.id, logKind: 'long', logMode: 'add', logVal: '', toast: false }),
+      logLabel: 'Записати прогрес: ' + g.title, removeLabel: 'Прибрати ціль: ' + g.title, remove: () => this.removeLong(g.id)
+    };
+  }
+  presetList() {
+    const c = (id, title, cat, icon, target, step, unit) => ({ id, title, cat, icon, kind: 'count', target, step, unit, value: 0, meta: 'Кількість · мета ' + target + ' на день' });
+    const k = (id, title, cat, icon, note) => ({ id, title, cat, icon, kind: 'check', done: false, note, meta: 'Разово · ' + note });
+    return [
+      c('pullups', 'Підтягування', 'sport', 'dumbbell', 50, 5, 'разів'),
+      c('pushups', 'Віджимання', 'sport', 'dumbbell', 20, 5, 'разів'),
+      c('plank', 'Планка', 'sport', 'timer', 3, 1, 'хвилин'),
+      c('steps', 'Кроки', 'sport', 'activity', 8000, 1000, 'кроків'),
+      k('stretch', 'Розтяжка', 'sport', 'leaf', '10 хв'),
+      k('plan', 'План на завтра', 'work', 'list', '10 хв'),
+      c('focus', 'Фокус-сесії', 'work', 'target', 4, 1, 'сесій'),
+      k('replies', 'Відповісти на повідомлення', 'work', 'mail', '15 хв'),
+      k('cv', 'Оновити резюме', 'work', 'file', '30 хв'),
+      c('reading', 'Читання', 'study', 'book', 20, 5, 'сторінок'),
+      k('python', 'Задача з Python', 'study', 'code', '1 задача'),
+      k('notes', 'Повторити конспект', 'study', 'pen', '15 хв'),
+      c('words', 'Нові англійські слова', 'study', 'chat', 10, 2, 'слів'),
+      k('sleep', 'Сон до 23:00', 'health', 'moon', 'Ввечері'),
+      c('fruit', 'Фрукти й овочі', 'health', 'leaf', 3, 1, 'порцій'),
+      k('nosugar', 'День без солодкого', 'health', 'ban', 'Весь день'),
+      k('walk', 'Прогулянка', 'health', 'pin', '30 хв')
+    ];
+  }
+  freshForm() { return { title: '', kind: 'check', target: 10, unit: '' }; }
+  setForm(patch) { this.setState({ form: Object.assign({}, this.state.form, patch) }); }
+  tStep(t) { return t < 10 ? 1 : t < 50 ? 5 : t < 200 ? 10 : t < 1000 ? 50 : 500; }
+  bumpTarget(dir) {
+    const t = this.state.form.target;
+    const n = dir > 0 ? t + this.tStep(t) : t - this.tStep(t - 1);
+    this.setForm({ target: Math.max(2, Math.min(10000, n)) });
+  }
+  logResult(t, mode, n) { const cap = t.target != null ? t.target : t.total; return Math.max(0, Math.min(cap, mode === 'set' ? n : t.value + n)); }
+  saveLog(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const s = this.state, isL = s.logKind === 'long', t = (isL ? s.longs : s.tasks).find((x) => x.id === s.logId), n = parseInt(s.logVal, 10);
+    if (!t || isNaN(n) || (s.logMode === 'add' && n <= 0)) return;
+    const v = this.logResult(t, s.logMode, n);
+    if (isL) { this.setState({ logId: null, logVal: '', longs: s.longs.map((g) => (g.id === t.id ? Object.assign({}, g, { value: v }) : g)) }); return; }
+    this.setState({ logId: null, logVal: '' });
+    this.updateTask(t.id, (x) => { x.value = v; return x; });
+  }
+  logVM() {
+    const s = this.state, isL = s.logKind === 'long';
+    let t = (isL ? s.longs : s.tasks).find((x) => x.id === s.logId);
+    if (!t) return null;
+    const add = s.logMode === 'add', n = parseInt(s.logVal, 10), has = !isNaN(n);
+    const res = has ? this.logResult(t, s.logMode, n) : t.value;
+    const raw = has ? (add ? t.value + n : n) : t.value;
+    const st = isL ? Math.max(1, Math.round(t.total / 100)) : (t.step || 1);
+    t = isL ? Object.assign({}, t, { target: t.total }) : t;
+    const q = add ? [st, st * 2, st * 4] : [Math.round(t.target / 4), Math.round(t.target / 2), t.target];
+    return {
+      title: t.title, icon: this.I[t.icon] || this.I.target, tint: isL ? 'var(--accentSoft)' : 'var(--' + t.cat + 'Bg)', color: isL ? 'var(--accentText)' : 'var(--' + t.cat + ')', unit: t.unit,
+      dialogLabel: 'Записати кількість: ' + t.title,
+      now: 'Зараз ' + t.value + ' з ' + t.target + ' ' + t.unit,
+      modeX: add ? '0%' : '100%',
+      modes: [['add', 'Додати зроблене'], ['set', 'Вказати всього']].map((m) => ({ label: m[1], cls: s.logMode === m[0] ? 'on' : '', pressed: s.logMode === m[0] ? 'true' : 'false', pick: () => this.setState({ logMode: m[0], logVal: '' }) })),
+      fieldLabel: add ? 'Скільки ви зробили зараз' : (isL ? 'Скільки всього зроблено за весь час' : 'Скільки всього зроблено сьогодні'),
+      val: s.logVal, setVal: (ev) => this.setState({ logVal: String(ev && ev.target ? ev.target.value : '').replace(/[^0-9]/g, '').slice(0, 5) }),
+      quick: q.filter((x, i, a) => x > 0 && a.indexOf(x) === i).map((x) => ({ label: (add ? '+' : '') + x, pick: () => this.setState({ logVal: String(x) }) })),
+      preview: 'Буде ' + res + ' з ' + t.target + ' ' + t.unit, previewPct: Math.round((res / t.target) * 100), over: has && raw > t.target,
+      invalid: !has || (add && n <= 0)
+    };
+  }
+  longKpis() {
+    const L = this.state.longs, D = 86400000, t = this.today.getTime();
+    if (!L.length) return [];
+    const avg = Math.round(L.reduce((a, g) => a + Math.min(1, g.value / g.total), 0) / L.length * 100);
+    const onTrack = L.filter((g) => { const period = Math.max(1, (g.end - g.start) / D), left = Math.max(0, (g.end - t) / D); return g.value >= g.total || (left > 0 && g.value >= g.total * (period - left) / period); }).length;
+    const next = L.filter((g) => g.value < g.total).map((g) => Math.max(0, Math.round((g.end - t) / D))).sort((a, b) => a - b)[0];
+    return [
+      { value: avg + '%', label: 'середній прогрес' },
+      { value: onTrack + ' з ' + L.length, label: 'за графіком' },
+      { value: next == null ? '—' : String(next), label: next == null ? 'усе досягнуто' : this.pl(next, 'день', 'дні', 'днів') + ' до найближчої' }
+    ];
+  }
+  longFormVM(dark) {
+    const f = this.state.lform, total = parseInt(f.total, 10), end = this.longEnd(f);
+    const days = Math.max(1, Math.round((end.getTime() - this.today.getTime()) / 86400000)), unit = (f.unit || '').trim() || 'разів';
+    const per = total > 0 ? (days >= 28 ? '≈' + this.fmtNum(total / (days / 7)) + ' ' + unit + ' на тиждень, щоб встигнути' : '≈' + this.fmtNum(total / days) + ' ' + unit + ' на день, щоб встигнути') : 'Вкажіть кількість, і я порахую темп';
+    const clean = (v) => String(v && v.target ? v.target.value : '');
+    return {
+      title: f.title, total: f.total, unit: f.unit, date: f.period === 'custom' ? f.date : this.iso(end), minDate: this.iso(this.shift(this.today, 1)), scheme: dark ? 'dark' : 'light',
+      setTitle: (e) => this.setLong({ title: clean(e) }), setUnit: (e) => this.setLong({ unit: clean(e) }),
+      setTotal: (e) => this.setLong({ total: clean(e).replace(/[^0-9]/g, '').slice(0, 6) }),
+      setDate: (e) => this.setLong({ date: clean(e), period: 'custom' }),
+      periods: [['m1', '1 міс.'], ['m3', '3 міс.'], ['m6', '6 міс.'], ['year', '1 рік']].map((x) => { const on = f.period === x[0]; return { label: x[1], pressed: on ? 'true' : 'false', bg: on ? 'var(--accentSoft)' : 'var(--surface2)', fg: on ? 'var(--accentText)' : 'var(--text)', ring: on ? 'var(--accent)' : 'transparent', pick: () => this.setLong({ period: x[0], date: '' }) }; }),
+      preview: 'До ' + this.dateText(end) + ' · ' + days + ' ' + this.pl(days, 'день', 'дні', 'днів'), previewPace: per,
+      invalid: !(f.title || '').trim() || !(total > 0)
+    };
+  }
+  removeTask(id) {
+    const idx = this.state.tasks.findIndex((t) => t.id === id);
+    if (idx < 0) return;
+    const task = this.state.tasks[idx];
+    const tasks = this.state.tasks.filter((t) => t.id !== id);
+    clearTimeout(this.undoT);
+    this.undoT = setTimeout(() => this.setState({ undo: null }), 5000);
+    this.setState({ tasks, undo: { kind: 'task', item: task, idx }, toast: false, editing: tasks.length ? this.state.editing : false });
+  }
+  undoRemove() {
+    const u = this.state.undo;
+    if (!u) return;
+    clearTimeout(this.undoT);
+    const key = u.kind === 'long' ? 'longs' : 'tasks', arr = this.state[key].slice();
+    arr.splice(Math.min(u.idx, arr.length), 0, u.item);
+    this.setState({ [key]: arr, undo: null });
+  }
+  openSheet(cat) { this.setState({ sheet: true, toast: false, sheetCat: cat || this.state.sheetCat, sheetMode: 'presets', form: this.freshForm() }); }
+  addCustom(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = this.state.form, title = (f.title || '').trim();
+    if (!title) return;
+    const cat = this.state.sheetCat, id = 'c' + (++this.cid) + '-' + Date.now();
+    const t = f.kind === 'count'
+      ? { id, title, cat, icon: this.CAT_ICON[cat], kind: 'count', target: f.target, step: f.target <= 10 ? 1 : f.target <= 50 ? 5 : Math.round(f.target / 10), unit: (f.unit || '').trim() || 'разів', value: 0 }
+      : { id, title, cat, icon: this.CAT_ICON[cat], kind: 'check', done: false, note: 'Своя ціль' };
+    this.setState({ tasks: this.state.tasks.concat([t]), sheet: false, toast: false, form: this.freshForm() });
+  }
+
+  rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  shift(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  key(d) { return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
+  pint(f) { if (f >= 1) return 100; if (f <= 0) return 0; return Math.min(99, Math.round(f * 100)); }
+  pl(n, one, few, many) { const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
+  ofTasks(n) { return (n % 10 === 1 && n % 100 !== 11) ? 'задачі' : 'задач'; }
+  prog(t) { return t.kind === 'count' ? Math.min(1, t.value / t.target) : (t.done ? 1 : 0); }
+
+  buildHistory(empty) {
+    const h = {};
+    if (empty) return h;
+    const r = this.rng(2612);
+    for (let i = 1; i <= this.BACK; i++) {
+      let v;
+      if (i <= 3 || (i >= 9 && i <= 20)) v = [1, 1, 1, 1, 1, 1, 1, 1];
+      else {
+        v = [];
+        for (let k = 0; k < 8; k++) { const x = r(); v.push(x < 0.62 ? 1 : x < 0.82 ? 0.5 : 0); }
+        if (v.every((z) => z === 1)) v[3] = 0.5;
+      }
+      const cats = { sport: (v[0] + v[1]) / 2, work: (v[2] + v[3]) / 2, study: (v[4] + v[5]) / 2, health: (v[6] + v[7]) / 2 };
+      h[this.key(this.shift(this.today, -i))] = { has: true, frac: v.reduce((a, b) => a + b, 0) / 8, done: v.filter((z) => z === 1).length, total: 8, cats };
+    }
+    return h;
+  }
+
+  buildConfetti() {
+    const cols = ['var(--ringA)', 'var(--sport)', 'var(--work)', 'var(--study)', 'var(--health)', 'var(--ringB)'];
+    const r = this.rng(77), out = [];
+    for (let i = 0; i < 30; i++) {
+      const a = (i / 30) * Math.PI * 2 + r() * 0.3, dist = 120 + r() * 60;
+      const dx = Math.round(Math.cos(a) * dist), dy = Math.round(Math.sin(a) * dist - 16);
+      const w = i % 3 === 0 ? 8 : 6, ht = i % 3 === 0 ? 8 : 11;
+      out.push({ dx, dy, r: Math.round(r() * 540 - 270), d: Math.round(r() * 160), w, h: ht, c: cols[i % 6], br: i % 3 === 0 ? '50%' : '2px' });
+    }
+    return out;
+  }
+
+  todayData(tasks) {
+    const total = tasks.length;
+    if (!total) return { has: false, frac: 0, done: 0, total: 0, cats: {} };
+    let sum = 0, done = 0; const cs = {};
+    tasks.forEach((t) => { const pr = this.prog(t); sum += pr; if (pr >= 1) done++; (cs[t.cat] = cs[t.cat] || []).push(pr); });
+    const cats = {};
+    Object.keys(cs).forEach((k) => { cats[k] = cs[k].reduce((a, b) => a + b, 0) / cs[k].length; });
+    return { has: true, frac: sum / total, done, total, cats };
+  }
+  dayInfo(i, tasks) { return i === 0 ? this.todayData(tasks) : (this.history[this.key(this.shift(this.today, -i))] || null); }
+
+  periodData(period, tasks) {
+    const n = period === 'day' ? 1 : period === 'week' ? 7 : 30;
+    const fr = []; let done = 0, total = 0; const cs = {};
+    for (let i = n - 1; i >= 0; i--) {
+      const d = this.dayInfo(i, tasks);
+      if (!d || !d.has) continue;
+      fr.push(d.frac); done += d.done; total += d.total;
+      Object.keys(d.cats).forEach((k) => { (cs[k] = cs[k] || []).push(d.cats[k]); });
+    }
+    const has = fr.length > 0;
+    const frac = has ? fr.reduce((a, b) => a + b, 0) / fr.length : 0;
+    const cats = {};
+    Object.keys(cs).forEach((k) => { cats[k] = cs[k].reduce((a, b) => a + b, 0) / cs[k].length; });
+    return { has, frac, pctInt: this.pint(frac), done, total, cats };
+  }
+
+  streaks(tasks) {
+    let cur = 0;
+    for (let i = 1; i <= this.BACK; i++) { const d = this.dayInfo(i, tasks); if (d && d.frac >= 1) cur++; else break; }
+    const td = this.todayData(tasks);
+    if (td.has && td.frac >= 1) cur++;
+    let best = 0, run = 0;
+    for (let i = this.BACK; i >= 0; i--) { const d = this.dayInfo(i, tasks); if (d && d.has && d.frac >= 1) { run++; if (run > best) best = run; } else run = 0; }
+    return { cur, best };
+  }
+
+  later(fn, ms) { const id = setTimeout(fn, ms); this.timers.push(id); return id; }
+  clearTimers() { this.timers.forEach((id) => clearTimeout(id)); this.timers = []; }
+  stopMotion() {
+    this.clearTimers();
+    if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.raf);
+    this.setState({ ringReady: true, shownPct: null, confettiOn: false });
+  }
+
+  setTab(t) {
+    if (t === this.state.tab) return;
+    if (this.state.editing) this.setState({ editing: false });
+    this.clearTimers();
+    if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.raf);
+    if (t === 'stats' && !this.reduce) {
+      this.setState({ tab: t, sheet: false, confettiOn: false, ringReady: false, shownPct: 0 });
+      this.later(() => this.fillRings(0), 80);
+    } else {
+      this.setState({ tab: t, sheet: false, confettiOn: false, ringReady: true, shownPct: null });
+    }
+  }
+  fillRings(from) {
+    this.setState({ ringReady: true });
+    this.countTo(from, this.periodData(this.state.period, this.state.tasks).pctInt);
+    this.later(() => this.checkCelebrate(), 1150);
+  }
+  setPeriod(p) {
+    if (p === this.state.period) return;
+    const cur = this.state.shownPct == null ? this.periodData(this.state.period, this.state.tasks).pctInt : this.state.shownPct;
+    this.clearTimers();
+    this.setState({ period: p, confettiOn: false, ringReady: true });
+    this.countTo(cur, this.periodData(p, this.state.tasks).pctInt);
+    this.later(() => this.checkCelebrate(), 1150);
+  }
+  countTo(from, to) {
+    if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.raf);
+    if (this.reduce || from === to || typeof requestAnimationFrame === 'undefined') { this.setState({ shownPct: null }); return; }
+    const t0 = Date.now(), dur = 1050;
+    const step = () => {
+      const k = Math.min(1, (Date.now() - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      if (k < 1) { this.setState({ shownPct: Math.round(from + (to - from) * e) }); this.raf = requestAnimationFrame(step); }
+      else this.setState({ shownPct: null });
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  checkCelebrate() {
+    const d = this.periodData(this.state.period, this.state.tasks);
+    if (this.state.tab !== 'stats' || !d.has || d.frac < 1 || this.reduce) return;
+    this.setState({ confettiOn: true });
+    this.later(() => this.setState({ confettiOn: false }), 1900);
+  }
+
+  updateTask(id, fn) {
+    const before = this.todayData(this.state.tasks).frac;
+    const tasks = this.state.tasks.map((t) => (t.id === id ? fn(Object.assign({}, t)) : t));
+    const after = this.todayData(tasks).frac;
+    const patch = { tasks };
+    if (before < 1 && after >= 1) {
+      patch.toast = true;
+      clearTimeout(this.toastT);
+      this.toastT = setTimeout(() => this.setState({ toast: false }), 3600);
+    } else if (after < 1) patch.toast = false;
+    this.setState(patch);
+  }
+  toggle(id) { this.updateTask(id, (t) => { t.done = !t.done; return t; }); }
+  step(id, dir) { this.updateTask(id, (t) => { t.value = Math.max(0, Math.min(t.target, t.value + dir * t.step)); return t; }); }
+  addPreset(id) {
+    if (this.state.tasks.some((t) => t.id === id)) return;
+    const pr = this.presetList().find((x) => x.id === id);
+    if (!pr) return;
+    this.setState({ tasks: this.state.tasks.concat([Object.assign({}, pr)]), sheet: false, toast: false });
+  }
+  moveMonth(dir) {
+    let y = this.state.viewY, m = this.state.viewM + dir;
+    if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+    this.setState({ viewY: y, viewM: m });
+  }
+  range(a, b) {
+    if (a.getMonth() === b.getMonth()) return a.getDate() + ' – ' + b.getDate() + ' ' + this.MG[b.getMonth()];
+    return a.getDate() + ' ' + this.MG[a.getMonth()] + ' – ' + b.getDate() + ' ' + this.MG[b.getMonth()];
+  }
+
+  weekAnalysis(tasks) {
+    const WDG = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'];
+    const days = [], prev = [];
+    for (let i = 6; i >= 0; i--) days.push({ i, d: this.shift(this.today, -i), info: this.dayInfo(i, tasks) });
+    for (let i = 13; i >= 7; i--) prev.push({ i, info: this.dayInfo(i, tasks) });
+    const ok = (x) => x.info && x.info.has;
+    const cur = days.filter(ok), pw = prev.filter(ok);
+    const caption = this.range(this.shift(this.today, -6), this.today);
+    if (cur.length < 2) return { has: false, none: true, caption };
+    const avgF = (arr) => arr.reduce((a, x) => a + x.info.frac, 0) / arr.length;
+    const a = avgF(cur), avg = this.pint(a);
+    const hasDelta = pw.length > 0, pa = hasDelta ? avgF(pw) : 0, dlt = Math.round((a - pa) * 100);
+    const full = cur.filter((x) => x.info.frac >= 1).length;
+    const done = cur.reduce((s, x) => s + x.info.done, 0), total = cur.reduce((s, x) => s + x.info.total, 0);
+    const best = cur.reduce((b, x) => (x.info.frac > b.info.frac ? x : b), cur[0]);
+    const worst = cur.reduce((b, x) => (x.info.frac < b.info.frac ? x : b), cur[0]);
+    const catAvg = (arr, c) => { const v = arr.filter((x) => x.info.cats[c] != null).map((x) => x.info.cats[c]); return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null; };
+    const trends = this.ORDER.map((c) => {
+      const n = catAvg(cur, c), p = catAvg(pw, c);
+      const d = n != null && p != null ? Math.round((n - p) * 100) : null;
+      return {
+        c, n, name: this.CATS[c], icon: this.I[this.CAT_ICON[c]], tint: 'var(--' + c + 'Bg)', color: 'var(--' + c + ')',
+        now: n == null ? '—' : this.pint(n) + '%', sub: p == null ? 'Минулого тижня даних немає' : 'Минулого тижня ' + this.pint(p) + '%',
+        delta: d == null ? '' : d > 0 ? '+' + d + '%' : d < 0 ? '−' + Math.abs(d) + '%' : '0%',
+        deltaColor: d == null || d === 0 ? 'var(--text2)' : d > 0 ? 'var(--up)' : 'var(--danger)'
+      };
+    });
+    const ranked = trends.filter((t) => t.n != null).sort((x, y) => y.n - x.n);
+    const strong = ranked[0], weak = ranked[ranked.length - 1];
+    const dayName = (x) => x.i === 0 ? 'сьогодні' : WDG[x.d.getDay()];
+    const insights = [
+      { icon: this.I.trophy, tint: 'var(--accentSoft)', color: 'var(--accentText)', title: 'Найкращий день: ' + dayName(best), text: 'Виконано ' + this.pint(best.info.frac) + '%, ' + best.info.done + ' з ' + best.info.total + ' ' + this.ofTasks(best.info.total) + '.' }
+    ];
+    if (strong) insights.push({ icon: this.I.sparkle, tint: 'var(--' + strong.c + 'Bg)', color: 'var(--' + strong.c + ')', title: 'Найсильніше: ' + strong.name, text: 'У середньому ' + strong.now + ' за тиждень. Так тримати.' });
+    if (weak && weak !== strong && weak.n < 1) insights.push({ icon: this.I.target, tint: 'var(--' + weak.c + 'Bg)', color: 'var(--' + weak.c + ')', title: 'Варто підтягнути: ' + weak.name, text: (weak.n >= 0.85 ? 'Теж непогано, ' + weak.now + ', але пропусків тут найбільше.' : 'Лише ' + weak.now + '.') + ' Спробуйте почати день з однієї цілі з цієї категорії.' });
+    else if (worst !== best) insights.push({ icon: this.I.target, tint: 'var(--surface2)', color: 'var(--text2)', title: 'Найслабший день: ' + dayName(worst), text: 'Виконано ' + this.pint(worst.info.frac) + '%. Плануйте на цей день менше цілей.' });
+    const cmp = days.map((x, k) => {
+      const p = prev[k], pv = ok(p) ? p.info.frac : 0, v = ok(x) ? x.info.frac : 0, isT = x.i === 0;
+      return { label: this.WS[x.d.getDay()], h: Math.max(4, Math.round(v * 100)), ph: Math.max(4, Math.round(pv * 100)), bg: isT ? 'linear-gradient(180deg, var(--ringA), var(--ringB))' : 'var(--barMuted)', color: isT ? 'var(--accentText)' : 'var(--text3)', weight: isT ? 700 : 500, v, pv };
+    });
+    const heat = this.ORDER.map((c) => ({
+      name: this.CATS[c], color: 'var(--' + c + ')',
+      aria: this.CATS[c] + ': ' + days.map((x) => this.WS[x.d.getDay()] + ' ' + (ok(x) && x.info.cats[c] != null ? this.pint(x.info.cats[c]) + '%' : 'немає')).join(', '),
+      cells: days.map((x) => { const v = ok(x) ? x.info.cats[c] : null; return { op: v == null ? 0 : v <= 0 ? 0 : (0.25 + 0.75 * v).toFixed(2) }; })
+    }));
+    return {
+      has: true, none: false, caption, avg, off: (282.74 * (1 - a)).toFixed(2),
+      headline: avg >= 90 ? 'Сильний тиждень, майже без пропусків' : avg >= 70 ? 'Добрий тиждень, є що підтягнути' : 'Тиждень із пропусками, але ще не все втрачено',
+      hasDelta, deltaText: (dlt > 0 ? '+' + dlt : dlt < 0 ? '−' + Math.abs(dlt) : '0') + '% до минулого', deltaIcon: dlt > 0 ? this.I.trend : dlt < 0 ? this.I.down : this.I.flat,
+      deltaBg: dlt >= 0 ? 'var(--upBg)' : 'var(--dangerSoft)', deltaFg: dlt >= 0 ? 'var(--up)' : 'var(--danger)',
+      kpis: [
+        { value: full + ' з ' + cur.length, label: 'днів закрито повністю' },
+        { value: done + ' з ' + total, label: this.ofTasks(total) + ' виконано' },
+        { value: String(this.streaks(tasks).cur), label: this.pl(this.streaks(tasks).cur, 'день', 'дні', 'днів') + ' у серії' }
+      ],
+      cmp, cmpAria: 'Порівняння по днях: ' + cmp.map((b) => b.label + ' ' + this.pint(b.v) + '% проти ' + this.pint(b.pv) + '%').join(', '),
+      dayLabels: days.map((x) => ({ label: this.WS[x.d.getDay()], color: x.i === 0 ? 'var(--accentText)' : 'var(--text3)' })),
+      heat, trends, insights
+    };
+  }
+
+  taskVM(t) {
+    const pr = this.prog(t), done = pr >= 1, pct = Math.round(pr * 100), isCount = t.kind === 'count', ed = this.state.editing;
+    return {
+      editing: ed, showCheck: !isCount && !ed, showCount: isCount && !ed, canLog: isCount && !ed, noLog: !(isCount && !ed),
+      openLog: () => this.setState({ logId: t.id, logKind: 'task', logMode: 'add', logVal: '', toast: false }), logLabel: 'Записати кількість: ' + t.title + ', зараз ' + (t.value || 0) + ' з ' + t.target,
+      removeLabel: 'Прибрати ціль: ' + t.title, remove: () => this.removeTask(t.id),
+      title: t.title, icon: this.I[t.icon], tint: 'var(--' + t.cat + 'Bg)', color: 'var(--' + t.cat + ')',
+      isCount, isCheck: !isCount, done, notDone: !done, pct,
+      meta: isCount ? (t.value + ' з ' + t.target + ' ' + t.unit + ' · ' + pct + '%') : t.note,
+      titleColor: (!isCount && done) ? 'var(--text2)' : 'var(--text)',
+      deco: (!isCount && done) ? 'line-through' : 'none',
+      pressed: done ? 'true' : 'false',
+      checkLabel: (done ? 'Зняти позначку: ' : 'Позначити виконаним: ') + t.title,
+      decDisabled: isCount ? t.value <= 0 : true, incDisabled: done,
+      decLabel: 'Відняти ' + (t.step || 1) + ': ' + t.title, incLabel: 'Додати ' + (t.step || 1) + ': ' + t.title,
+      incBg: done ? 'var(--accent)' : 'var(--accentSoft)', incColor: done ? 'var(--onAccent)' : 'var(--accentText)',
+      toggle: () => this.toggle(t.id), inc: () => this.step(t.id, 1), dec: () => this.step(t.id, -1)
+    };
+  }
+
+  renderVals() {
+    const s = this.state, I = this.I, tasks = s.tasks, td = this.todayData(tasks);
+    const todayT = this.today.getTime();
+    const dark = s.theme !== 'light';
+
+    const tabs = [['today', 'Сьогодні', I.today], ['goals', 'Цілі', I.target], ['stats', 'Статистика', I.stats], ['week', 'Тиждень', I.trend], ['history', 'Історія', I.cal]].map((x) => ({
+      label: x[1], icon: x[2], cls: s.tab === x[0] ? 'on' : '', current: s.tab === x[0] ? 'page' : 'false', go: () => this.setTab(x[0])
+    }));
+
+    const groups = this.ORDER.map((c) => {
+      const ts = tasks.filter((t) => t.cat === c);
+      return {
+        name: this.CATS[c], summary: ts.length ? ts.filter((t) => this.prog(t) >= 1).length + ' з ' + ts.length : 'Ще немає цілей',
+        tasks: ts.map((t) => this.taskVM(t)), add: () => this.openSheet(c), addLabel: 'Додати ціль у категорію ' + this.CATS[c]
+      };
+    });
+    const rem = td.total - td.done;
+    const sumPct = this.pint(td.frac);
+    const sum = {
+      pct: sumPct, off: (this.C_SUM * (1 - td.frac)).toFixed(2), op: td.frac > 0 ? 1 : 0,
+      title: td.done + ' з ' + td.total + ' ' + this.ofTasks(td.total),
+      line: td.frac >= 1 ? 'День закрито. Так тримати!' : 'Ще ' + rem + ' ' + this.pl(rem, 'задача', 'задачі', 'задач') + ' до повного дня',
+      aria: 'Виконано ' + sumPct + '%, ' + td.done + ' з ' + td.total + ' ' + this.ofTasks(td.total) + '. Відкрити статистику'
+    };
+
+    const pd = this.periodData(s.period, tasks);
+    const ready = s.ringReady;
+    const shown = s.shownPct == null ? pd.pctInt : s.shownPct;
+    const big = {
+      off: ready ? (this.C_BIG * (1 - pd.frac)).toFixed(2) : this.C_BIG, op: ready && pd.frac > 0 ? 1 : 0,
+      pct: shown, sub: pd.done + ' з ' + pd.total + ' ' + this.ofTasks(pd.total), glow: pd.frac >= 1 && ready ? 'glow' : '',
+      aria: 'Виконано ' + pd.pctInt + '%, ' + pd.done + ' з ' + pd.total + ' ' + this.ofTasks(pd.total)
+    };
+    const segList = [['day', 'День'], ['week', 'Тиждень'], ['month', 'Місяць']];
+    const segIdx = segList.findIndex((x) => x[0] === s.period);
+    const segs = segList.map((x) => ({ label: x[1], cls: s.period === x[0] ? 'on' : '', pressed: s.period === x[0] ? 'true' : 'false', pick: () => this.setPeriod(x[0]) }));
+    const cats = this.ORDER.map((c) => {
+      const v = pd.cats[c], has = v != null;
+      return {
+        name: this.CATS[c], pct: has ? this.pint(v) + '%' : '—', grad: 'url(#g-' + c + ')',
+        track: 'var(--' + c + 'Bg)',
+        off: ready && has ? (this.C_CAT * (1 - v)).toFixed(2) : this.C_CAT, op: ready && has && v > 0 ? 1 : 0,
+        aria: this.CATS[c] + ': ' + (has ? this.pint(v) + '%' : 'немає задач')
+      };
+    });
+    const perfect = pd.has && pd.frac >= 1;
+    const perfectText = s.period === 'day' ? 'Усі задачі виконано' : s.period === 'week' ? 'Ідеальний тиждень' : 'Ідеальний місяць';
+    let noteText = '';
+    if (!perfect) {
+      if (s.period === 'day') {
+        const part = tasks.find((t) => t.kind === 'count' && t.value > 0 && t.value < t.target);
+        noteText = part ? 'Частковий прогрес теж рахується: ' + part.title.toLowerCase() + ' ' + part.value + ' з ' + part.target + ' дає ' + Math.round(this.prog(part) * 100) + '%.' : 'Задачі з кількістю рахуються частково, наприклад 15 з 30 = 50%.';
+      } else noteText = 'Середній відсоток виконання за кожен день періоду.';
+    }
+    const periodCaption = s.period === 'day' ? 'Сьогодні, ' + this.today.getDate() + ' ' + this.MG[this.today.getMonth()]
+      : this.range(this.shift(this.today, s.period === 'week' ? -6 : -29), this.today);
+    const stk = this.streaks(tasks);
+    const st = { cur: stk.cur, curUnit: this.pl(stk.cur, 'день', 'дні', 'днів'), best: stk.best, bestUnit: this.pl(stk.best, 'день', 'дні', 'днів') };
+
+    const y = s.viewY, m = s.viewM;
+    const lead = (new Date(y, m, 1).getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ blank: true, real: false });
+    for (let d = 1; d <= dim; d++) {
+      const date = new Date(y, m, d), t = date.getTime();
+      const isT = t === todayT, fut = t > todayT;
+      const info = isT ? (td.has ? td : null) : (fut ? null : (this.history[this.key(date)] || null));
+      const f = info ? info.frac : 0, full = !!info && f >= 1;
+      cells.push({
+        blank: false, real: true, day: d,
+        cls: [full ? 'full' : '', isT ? 'today' : '', fut ? 'future' : '', t === s.selT ? 'sel' : ''].join(' ').trim(),
+        off: (this.C_CAL * (1 - f)).toFixed(2), ringOp: info && f > 0 ? 1 : 0, trackOp: info ? 1 : 0, discOp: full ? 1 : 0,
+        aria: d + ' ' + this.MG[m] + (isT ? ', сьогодні' : '') + (info ? ', виконано ' + this.pint(f) + '%' : ''),
+        pick: () => this.setState({ selT: t })
+      });
+    }
+    const viewIdx = y * 12 + m, curIdx = this.today.getFullYear() * 12 + this.today.getMonth();
+    const minD = this.shift(this.today, -this.BACK);
+    const hasHistory = Object.keys(this.history).length > 0;
+    const minIdx = hasHistory ? minD.getFullYear() * 12 + minD.getMonth() : curIdx;
+    const cal = { title: this.MN[m] + ' ' + y, cells, prevDis: viewIdx <= minIdx, nextDis: viewIdx >= curIdx, prev: () => this.moveMonth(-1), next: () => this.moveMonth(1) };
+
+    const sd = new Date(s.selT), sIsT = s.selT === todayT, sFut = s.selT > todayT;
+    const sInfo = sIsT ? (td.has ? td : null) : (sFut ? null : (this.history[this.key(sd)] || null));
+    const sel = {
+      title: (sIsT ? 'Сьогодні' : this.WD[sd.getDay()]) + ', ' + sd.getDate() + ' ' + this.MG[sd.getMonth()],
+      has: !!sInfo, none: !sInfo, pct: sInfo ? this.pint(sInfo.frac) : 0,
+      sub: sInfo ? sInfo.done + ' з ' + sInfo.total + ' ' + this.ofTasks(sInfo.total) : (sFut ? 'Ще не настав' : 'Без записів'),
+      emptyTitle: sFut ? 'Цей день ще попереду' : 'У цей день немає записів',
+      emptyText: sFut ? 'Позначки зʼявляться, коли ви виконаєте задачі цього дня.' : 'Записи зʼявляються, коли ви відмічаєте задачі на вкладці «Сьогодні».',
+      cats: this.ORDER.map((c) => { const v = sInfo ? sInfo.cats[c] : null, has = v != null; return { name: this.CATS[c], w: has ? Math.round(v * 100) : 0, val: has ? this.pint(v) + '%' : '—', color: 'var(--' + c + ')' }; })
+    };
+
+    const wk = []; const wkVals = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = this.shift(this.today, -i), info = this.dayInfo(i, tasks), has = !!info && info.has, p = has ? this.pint(info.frac) : 0;
+      if (has) wkVals.push(info.frac);
+      wk.push({
+        label: this.WS[d.getDay()], val: has ? p + '%' : '—', h: has ? Math.max(6, Math.round(p * 0.96)) : 6,
+        bg: !has ? 'var(--calTrack)' : i === 0 ? 'linear-gradient(180deg, var(--ringA), var(--ringB))' : 'var(--barMuted)',
+        color: i === 0 ? 'var(--accentText)' : 'var(--text3)', weight: i === 0 ? 700 : 500
+      });
+    }
+    const wkAvg = wkVals.length ? this.pint(wkVals.reduce((a, b) => a + b, 0) / wkVals.length) : 0;
+    const wkAria = 'Останні 7 днів: ' + wk.map((b) => b.label + ' ' + b.val).join(', ');
+
+    const pts = []; const moVals = [];
+    for (let i = 29; i >= 0; i--) {
+      const info = this.dayInfo(i, tasks);
+      if (!info || !info.has) continue;
+      moVals.push(info.frac);
+      pts.push({ x: 4 + (29 - i) * (266 / 29), y: 10 + (1 - info.frac) * 100 });
+    }
+    let line = '', area = '', lx = 0, ly = 0;
+    const cl = (v) => Math.max(10, Math.min(110, v));
+    if (pts.length) {
+      line = 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
+      for (let k = 0; k < pts.length - 1; k++) {
+        const p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
+        line += ' C' + (p1.x + (p2.x - p0.x) / 6).toFixed(1) + ',' + cl(p1.y + (p2.y - p0.y) / 6).toFixed(1) + ' ' + (p2.x - (p3.x - p1.x) / 6).toFixed(1) + ',' + cl(p2.y - (p3.y - p1.y) / 6).toFixed(1) + ' ' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1);
+      }
+      const last = pts[pts.length - 1];
+      area = line + ' L' + last.x.toFixed(1) + ',110 L' + pts[0].x.toFixed(1) + ',110 Z';
+      lx = last.x.toFixed(1); ly = last.y.toFixed(1);
+    }
+    const d0 = this.shift(this.today, -29), d1 = this.shift(this.today, -15);
+    const moAvg = moVals.length ? this.pint(moVals.reduce((a, b) => a + b, 0) / moVals.length) : 0;
+    const mo = { line, area, lx, ly, avg: moAvg, l0: d0.getDate() + ' ' + this.MS[d0.getMonth()], l1: d1.getDate() + ' ' + this.MS[d1.getMonth()], aria: 'Останні 30 днів, середнє ' + moAvg + '%' };
+
+    const presets = this.presetList().filter((pr) => pr.cat === s.sheetCat).map((pr) => {
+      const added = tasks.some((t) => t.id === pr.id);
+      return { title: pr.title, meta: pr.meta, icon: I[pr.icon], tint: 'var(--' + pr.cat + 'Bg)', color: 'var(--' + pr.cat + ')', added, stateText: added ? 'Додано' : 'Додати', stateColor: added ? 'var(--text3)' : 'var(--accentText)', add: () => this.addPreset(pr.id) };
+    });
+
+    return {
+      themeClass: dark ? 'dark' : 'light',
+      themeIcon: dark ? I.sun : I.moon, themeLabel: dark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему',
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+      isToday: s.tab === 'today', isStats: s.tab === 'stats', isHistory: s.tab === 'history', isWeek: s.tab === 'week', isGoals: s.tab === 'goals', editingLongs: s.editing && s.longs.length > 0, longKpis: this.longKpis(), wa: this.weekAnalysis(tasks),
+      tabs, goStats: () => this.setTab('stats'), goToday: () => this.setTab('today'),
+      dateLong: this.WD[this.today.getDay()] + ', ' + this.today.getDate() + ' ' + this.MG[this.today.getMonth()],
+      hasTasks: tasks.length > 0, noTasks: tasks.length === 0, groups, sum,
+      editing: s.editing && tasks.length > 0, notEditing: !s.editing, canEdit: tasks.length > 0,
+      longs: s.longs.map((g) => this.longVM(g)), hasLongs: s.longs.length > 0, noLongs: s.longs.length === 0,
+      longSummary: s.longs.length ? s.longs.length + ' ' + this.pl(s.longs.length, 'ціль', 'цілі', 'цілей') : 'Ще немає',
+      openLong: () => this.setState({ longSheet: true, lform: this.freshLong(), toast: false }), closeLong: () => this.setState({ longSheet: false }),
+      longSheet: s.longSheet, saveLong: (e) => this.saveLong(e), lf: this.longFormVM(dark),
+      toggleEdit: () => this.setState({ editing: !s.editing, sheet: false }),
+      editLabel: s.editing ? 'Готово' : 'Прибрати цілі', editPressed: s.editing ? 'true' : 'false',
+      editIcon: s.editing ? 'M20 6L9 17l-5-5' : 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+      editBg: s.editing ? 'var(--accent)' : 'var(--surface)', editFg: s.editing ? 'var(--onAccent)' : 'var(--text)',
+      logOpen: !!this.logVM(), log: this.logVM() || {}, closeLog: () => this.setState({ logId: null, logVal: '' }), saveLog: (e) => this.saveLog(e),
+      undoOn: !!s.undo, undoText: s.undo ? '«' + s.undo.item.title + '» прибрано' : '', undoRemove: () => this.undoRemove(),
+      openSheet: () => this.openSheet(), closeSheet: () => this.setState({ sheet: false }), sheet: s.sheet, presets,
+      chips: this.ORDER.map((c) => { const on = s.sheetCat === c; return { name: this.CATS[c], pressed: on ? 'true' : 'false', bg: on ? 'var(--' + c + 'Bg)' : 'var(--surface2)', fg: on ? 'var(--text)' : 'var(--text2)', ring: on ? 'var(--' + c + ')' : 'transparent', pick: () => this.setState({ sheetCat: c }) }; }),
+      modes: [['presets', 'Готові цілі'], ['custom', 'Своя ціль']].map((x) => ({ label: x[1], cls: s.sheetMode === x[0] ? 'on' : '', pressed: s.sheetMode === x[0] ? 'true' : 'false', pick: () => this.setState({ sheetMode: x[0] }) })),
+      modeX: s.sheetMode === 'custom' ? '100%' : '0%', modePresets: s.sheetMode === 'presets', modeCustom: s.sheetMode === 'custom',
+      kinds: [['check', 'Разово', 'Одна галочка'], ['count', 'Кількість', 'Наприклад, 20 разів']].map((x) => { const on = s.form.kind === x[0]; return { label: x[1], hint: x[2], pressed: on ? 'true' : 'false', bg: on ? 'var(--accentSoft)' : 'var(--surface2)', ring: on ? 'var(--accent)' : 'transparent', fg: on ? 'var(--accentText)' : 'var(--text)', pick: () => this.setForm({ kind: x[0] }) }; }),
+      form: {
+        title: s.form.title, unit: s.form.unit, target: s.form.target, isCount: s.form.kind === 'count',
+        invalid: !(s.form.title || '').trim(), decDis: s.form.target <= 2,
+        submitLabel: 'Додати в «' + this.CATS[s.sheetCat] + '»',
+        inc: () => this.bumpTarget(1), dec: () => this.bumpTarget(-1)
+      },
+      setTitle: (e) => this.setForm({ title: e && e.target ? e.target.value : '' }),
+      setUnit: (e) => this.setForm({ unit: e && e.target ? e.target.value : '' }),
+      submitCustom: (e) => this.addCustom(e),
+      toast: s.toast, toastText: td.done + ' з ' + td.total + ' ' + this.ofTasks(td.total) + ' виконано',
+      periodCaption, segs, segX: 'calc(' + segIdx + ' * 100%)', statsHas: pd.has, statsEmpty: !pd.has,
+      big, cats, perfect, perfectText, showNote: !perfect && noteText !== '', noteText, st,
+      confettiOn: s.confettiOn, pieces: this.pieces,
+      weekNames: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'], cal, sel,
+      chartsHas: hasHistory, chartsEmpty: !hasHistory, wk, wkAvg, wkAria, mo
+    };
+  }
+}
+
+preact.render(preact.h(Component, {}), document.getElementById('app'));
