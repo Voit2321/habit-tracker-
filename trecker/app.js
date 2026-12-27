@@ -33,6 +33,16 @@ class Component extends DCLogic {
       sparkle: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM5 3v4M3 5h4M19 17v4M17 19h4'
     };
     this.CAT_ICON = { sport: 'dumbbell', work: 'briefcase', study: 'book', health: 'heart' };
+    // Версія застосунку й список змін: нову версію дописуйте першою в цей список.
+    this.CHANGELOG = [
+      { v: '1.5', date: '27 грудня 2026', items: ['Номер версії й список змін унизу вкладки «Історія»'] },
+      { v: '1.4', date: '27 грудня 2026', items: ['Практичніші готові цілі для роботи й навчання'] },
+      { v: '1.3', date: '27 грудня 2026', items: ['Резервна копія прогресу у файл і відновлення з файлу', 'Браузер не стирає дані застосунку', 'Застосунок відкривається, навіть коли сайт тимчасово недоступний'] },
+      { v: '1.2', date: '27 грудня 2026', items: ['Готові вправи стали цілями з кількістю', 'Мету можна вписати ще до додавання цілі'] },
+      { v: '1.1', date: '27 грудня 2026', items: ['Виправлено підрахунки й запис кількості', 'Можна записати більше, ніж мета, і змінити мету будь-коли', 'Оновлення приходять на телефон самі'] },
+      { v: '1.0', date: '26 грудня 2026', items: ['Перша версія: щоденні цілі, цілі на термін, статистика, тиждень та історія', 'Темна й світла тема, робота без інтернету'] }
+    ];
+    this.VERSION = this.CHANGELOG[0].v;
     this.cid = 0;
     this.CATS = { sport: 'Спорт', work: 'Робота', study: 'Навчання', health: 'Здоровʼя' };
     this.ORDER = ['sport', 'work', 'study', 'health'];
@@ -65,7 +75,7 @@ class Component extends DCLogic {
       editing: false, undo: null, logId: null, logKind: 'task', logMode: 'add', logVal: '', logTarget: null,
       longs: saved && Array.isArray(saved.longs) ? saved.longs : [], longSheet: false, lform: this.freshLong(),
       sheet: false, toast: false, sheetCat: 'sport', sheetMode: 'presets', form: this.freshForm(),
-      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null,
+      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null, verOpen: false,
       viewY: this.today.getFullYear(), viewM: this.today.getMonth(), selT: this.today.getTime()
     };
   }
@@ -863,6 +873,8 @@ class Component extends DCLogic {
       editIcon: s.editing ? 'M20 6L9 17l-5-5' : 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
       editBg: s.editing ? 'var(--accent)' : 'var(--surface)', editFg: s.editing ? 'var(--onAccent)' : 'var(--text)',
       logOpen: !!this.logVM(), log: this.logVM() || {}, closeLog: () => this.setState({ logId: null, logVal: '', logTarget: null }), saveLog: (e) => this.saveLog(e),
+      verLine: 'Версія ' + this.VERSION + ' · ' + this.CHANGELOG[0].date, verAria: 'Версія ' + this.VERSION + ', показати список змін', verOpen: !!s.verOpen, openVer: () => this.setState({ verOpen: true, toast: false }), closeVer: () => this.setState({ verOpen: false }),
+      changelog: this.CHANGELOG.map((c, i) => ({ v: c.v, date: c.date, items: c.items, color: i === 0 ? 'var(--accentText)' : 'var(--text)' })),
       bk: this.backupVM(), imp: this.impVM(), impOpen: !!s.imp, exportBackup: () => this.exportBackup(), importFile: (e) => this.importFile(e), confirmImport: () => this.confirmImport(), cancelImport: () => this.setState({ imp: null }),
       undoOn: !!s.undo, undoText: s.undo ? '«' + s.undo.item.title + '» прибрано' : '', undoRemove: () => this.undoRemove(),
       openSheet: () => this.openSheet(), closeSheet: () => this.setState({ sheet: false }), sheet: s.sheet, presets,
