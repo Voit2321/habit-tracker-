@@ -35,6 +35,7 @@ class Component extends DCLogic {
     this.CAT_ICON = { sport: 'dumbbell', work: 'briefcase', study: 'book', health: 'heart' };
     // Версія застосунку й список змін: нову версію дописуйте першою в цей список.
     this.CHANGELOG = [
+      { v: '1.6', date: '27 грудня 2026', items: ['Ціль можна прибрати свайпом вліво, а потім повернути кнопкою «Повернути»'] },
       { v: '1.5', date: '27 грудня 2026', items: ['Номер версії й список змін унизу вкладки «Історія»'] },
       { v: '1.4', date: '27 грудня 2026', items: ['Практичніші готові цілі для роботи й навчання'] },
       { v: '1.3', date: '27 грудня 2026', items: ['Резервна копія прогресу у файл і відновлення з файлу', 'Браузер не стирає дані застосунку', 'Застосунок відкривається, навіть коли сайт тимчасово недоступний'] },
@@ -200,7 +201,7 @@ class Component extends DCLogic {
       aria: g.title + ': ' + g.value + ' з ' + g.total + ' ' + g.unit + ', ' + Math.round(f * 100) + '%. ' + status,
       editing: this.state.editing, canLog: !this.state.editing,
       openLog: () => this.setState({ logId: g.id, logKind: 'long', logMode: 'add', logVal: '', logTarget: null, toast: false }),
-      logLabel: 'Записати прогрес: ' + g.title, removeLabel: 'Прибрати ціль: ' + g.title, remove: () => this.removeLong(g.id)
+      logLabel: 'Записати прогрес: ' + g.title, removeLabel: 'Прибрати ціль: ' + g.title, remove: () => this.removeLong(g.id), swipe: (e) => this.swipeStart(e, 'long', g.id)
     };
   }
   presetList() {
@@ -585,7 +586,7 @@ class Component extends DCLogic {
     return {
       editing: ed, showCheck: !isCount && !ed, showCount: isCount && !ed, canLog: isCount && !ed, noLog: !(isCount && !ed),
       openLog: () => this.setState({ logId: t.id, logKind: 'task', logMode: 'add', logVal: '', logTarget: null, toast: false }), logLabel: 'Записати кількість: ' + t.title + ', зараз ' + (t.value || 0) + ' з ' + t.target,
-      removeLabel: 'Прибрати ціль: ' + t.title, remove: () => this.removeTask(t.id),
+      removeLabel: 'Прибрати ціль: ' + t.title, remove: () => this.removeTask(t.id), swipe: (e) => this.swipeStart(e, 'task', t.id),
       title: t.title, icon: this.I[t.icon], tint: 'var(--' + t.cat + 'Bg)', color: 'var(--' + t.cat + ')',
       isCount, isCheck: !isCount, done, notDone: !done, pct,
       meta: isCount ? (t.value + ' з ' + t.target + ' ' + t.unit + ' · ' + (t.value > t.target ? '+' + (t.value - t.target) + ' понад мету' : pct + '%')) : t.note,
@@ -719,6 +720,57 @@ class Component extends DCLogic {
     if (!r) return { tasks: 0, longs: 0, days: 0, text: '' };
     const when = r.date ? ' від ' + this.fromKey(r.date).getDate() + ' ' + this.MG[this.fromKey(r.date).getMonth()] : '';
     return { tasks: r.tasks.length, longs: r.longs.length, days: Object.keys(r.history).length, text: 'Щоденні цілі й цілі на термін з копії' + when + ' замінять поточні. Історію днів буде обʼєднано, тож жоден день не загубиться.' };
+  }
+  swipeStart(e, kind, id) {
+    if (!e || (e.button != null && e.button > 0) || this.state.editing || this.swipeBusy) return;
+    const el = e.currentTarget, bg = el && el.previousElementSibling;
+    if (!el) return;
+    const sx = e.clientX, sy = e.clientY, pid = e.pointerId;
+    const w = el.offsetWidth || 340, limit = Math.min(120, w * 0.35);
+    let mode = 0, off = 0;
+    const set = (x, anim) => {
+      el.style.transition = anim ? 'transform .22s cubic-bezier(.2,.8,.2,1)' : 'none';
+      el.style.transform = x ? 'translateX(' + x + 'px)' : '';
+      if (bg) {
+        bg.style.transition = anim ? 'width .22s cubic-bezier(.2,.8,.2,1), opacity .22s' : 'none';
+        bg.style.width = (x ? Math.min(w, -x + 26) : 0) + 'px';
+        bg.style.opacity = x ? (-x >= limit ? '1' : '.75') : '0';
+      }
+    };
+    const stopClick = (c) => { c.stopPropagation(); c.preventDefault(); window.removeEventListener('click', stopClick, true); };
+    const off3 = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); };
+    const mv = (ev) => {
+      if (ev.pointerId !== pid) return;
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (mode === 0) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { mode = -1; off3(); return; }
+        if (dx < -10 && Math.abs(dx) > Math.abs(dy) * 1.3) { mode = 1; try { el.setPointerCapture(pid); } catch (x) {} } else return;
+      }
+      if (ev.cancelable) ev.preventDefault();
+      off = Math.min(0, dx);
+      set(off, false);
+    };
+    const up = (ev) => {
+      if (ev.pointerId !== pid) return;
+      off3();
+      if (mode !== 1) return;
+      window.addEventListener('click', stopClick, true);
+      setTimeout(() => window.removeEventListener('click', stopClick, true), 400);
+      if (-off >= limit) {
+        this.swipeBusy = true;
+        set(-w - 30, true);
+        setTimeout(() => {
+          el.style.transition = 'none'; el.style.transform = '';
+          if (bg) { bg.style.transition = 'none'; bg.style.width = '0px'; bg.style.opacity = '0'; }
+          this.swipeBusy = false;
+          if (kind === 'long') this.removeLong(id); else this.removeTask(id);
+        }, 200);
+      } else set(0, true);
+    };
+    const cancel = (ev) => { if (ev.pointerId !== pid) return; off3(); if (mode === 1) set(0, true); };
+    window.addEventListener('pointermove', mv);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', cancel);
   }
   renderVals() {
     const s = this.state, I = this.I, tasks = s.tasks, td = this.todayData(tasks);

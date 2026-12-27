@@ -1,5 +1,5 @@
 // Версія кешу береться з номера версії застосунку (CHANGELOG у Main.dc.html), тож телефон сам завантажить нові файли.
-const VERSION = 'habit-1.5';
+const VERSION = 'habit-1.6';
 const SHELL = ['./', './index.html', './app.js', './engine.js', './preact.min.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
