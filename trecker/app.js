@@ -50,6 +50,7 @@ class Component extends DCLogic {
     this.history = saved && saved.history ? saved.history : {};
     let savedTasks = saved && Array.isArray(saved.tasks) ? saved.tasks.map((t) => this.migrateTask(t)) : null;
     if (saved && savedTasks && saved.date !== this.key(this.today)) {
+      try { localStorage.setItem(this.STORE + '-prev', localStorage.getItem(this.STORE)); } catch (e) {}
       const past = this.todayData(savedTasks);
       if (past.has && saved.date) this.history[saved.date] = past;
       savedTasks = savedTasks.map((t) => this.resetTask(t));
@@ -64,16 +65,24 @@ class Component extends DCLogic {
       editing: false, undo: null, logId: null, logKind: 'task', logMode: 'add', logVal: '', logTarget: null,
       longs: saved && Array.isArray(saved.longs) ? saved.longs : [], longSheet: false, lform: this.freshLong(),
       sheet: false, toast: false, sheetCat: 'sport', sheetMode: 'presets', form: this.freshForm(),
+      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null,
       viewY: this.today.getFullYear(), viewM: this.today.getMonth(), selT: this.today.getTime()
     };
   }
 
   resetTask(t) { const c = Object.assign({}, t); if (c.kind === 'count') c.value = 0; else c.done = false; return c; }
-  load() { try { const raw = localStorage.getItem(this.STORE); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+  load() {
+    let raw = null;
+    try { raw = localStorage.getItem(this.STORE); } catch (e) { return null; }
+    if (!raw) return null;
+    try { const o = JSON.parse(raw); if (o && typeof o === 'object') return o; } catch (e) {}
+    try { if (!localStorage.getItem(this.STORE + '-broken')) localStorage.setItem(this.STORE + '-broken', raw); } catch (e) {}
+    return null;
+  }
   save() {
     try {
       const s = this.state;
-      localStorage.setItem(this.STORE, JSON.stringify({ v: 1, date: this.key(this.today), tasks: s.tasks, longs: s.longs, theme: s.theme, history: this.history }));
+      localStorage.setItem(this.STORE, JSON.stringify({ v: 1, date: this.key(this.today), tasks: s.tasks, longs: s.longs, theme: s.theme, history: this.history, lastBackup: s.lastBackup }));
     } catch (e) {}
     const bg = this.state.theme === 'light' ? '#F4F4FA' : '#0C0D1A';
     document.documentElement.style.background = bg;
@@ -81,6 +90,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     this.save();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then((ok) => { if (!ok) navigator.storage.persist(); }); } catch (e) {}
     this.onVis = () => { if (document.visibilityState === 'visible') { const n = new Date(); if (this.key(n) !== this.key(this.today)) location.reload(); } };
     document.addEventListener('visibilitychange', this.onVis);
     this.dayTimer = setInterval(() => { const n = new Date(); if (this.key(n) !== this.key(this.today)) location.reload(); }, 60000);
@@ -576,6 +586,126 @@ class Component extends DCLogic {
     };
   }
 
+  fromKey(k) { const a = String(k).split('-').map(Number); return new Date(a[0], a[1], a[2]); }
+  backupData() {
+    const s = this.state;
+    return { app: 'habit-tracker', v: 1, exported: new Date().toISOString(), date: this.key(this.today), tasks: s.tasks, longs: s.longs, theme: s.theme, history: this.history };
+  }
+  exportBackup() {
+    const json = JSON.stringify(this.backupData());
+    const name = 'habit-backup-' + this.iso(this.today) + '.json';
+    const done = () => this.setState({ lastBackup: this.key(this.today), bkMsg: 'Копію збережено у файл ' + name + '. Тримайте його в Файлах, на Google Диску чи в Telegram.', bkErr: false });
+    const fail = () => this.setState({ bkMsg: 'Не вдалося зберегти файл. Спробуйте ще раз.', bkErr: true });
+    try {
+      const blob = new Blob([json], { type: 'application/json' });
+      const nav = typeof navigator !== 'undefined' ? navigator : {};
+      const ios = /iPad|iPhone|iPod/.test(nav.userAgent || '') || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
+      if (ios && typeof File !== 'undefined' && nav.canShare && nav.share) {
+        const file = new File([blob], name, { type: 'application/json' });
+        if (nav.canShare({ files: [file] })) {
+          nav.share({ files: [file], title: 'Резервна копія трекера' }).then(done).catch((e) => { if (!e || e.name !== 'AbortError') fail(); });
+          return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      done();
+    } catch (e) { fail(); }
+  }
+  importFile(e) {
+    const inp = e && e.target, f = inp && inp.files && inp.files[0];
+    if (!f) return;
+    const reset = () => { try { inp.value = ''; } catch (x) {} };
+    if (f.size > 5000000) { reset(); this.setState({ bkMsg: 'Файл завеликий для резервної копії трекера.', bkErr: true }); return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      reset();
+      const r = this.parseBackup(String(rd.result || ''));
+      if (!r) { this.setState({ bkMsg: 'Цей файл не схожий на резервну копію трекера. Дані не змінено.', bkErr: true }); return; }
+      this.setState({ imp: r, bkMsg: '', bkErr: false, toast: false });
+    };
+    rd.onerror = () => { reset(); this.setState({ bkMsg: 'Не вдалося прочитати файл. Дані не змінено.', bkErr: true }); };
+    rd.readAsText(f);
+  }
+  parseBackup(text) {
+    let o;
+    try { o = JSON.parse(text); } catch (e) { return null; }
+    if (!o || typeof o !== 'object' || !Array.isArray(o.tasks)) return null;
+    const fin = (v) => typeof v === 'number' && isFinite(v);
+    const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+    const okKey = (k) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(k);
+    const tasks = [];
+    o.tasks.slice(0, 300).forEach((t, i) => {
+      if (!t || typeof t !== 'object') return;
+      const title = str(t.title, 80).trim();
+      if (!title) return;
+      const cat = this.ORDER.indexOf(t.cat) >= 0 ? t.cat : 'health';
+      const icon = typeof t.icon === 'string' && this.I[t.icon] ? t.icon : this.CAT_ICON[cat];
+      const id = str(t.id, 60) || 'r' + i + '-' + Date.now();
+      if (t.kind === 'count') {
+        const target = fin(t.target) && t.target > 0 ? Math.min(99999, Math.round(t.target)) : 1;
+        const step = fin(t.step) && t.step > 0 ? Math.round(t.step) : this.goalStep(target);
+        const value = fin(t.value) && t.value > 0 ? Math.min(99999, Math.round(t.value)) : 0;
+        tasks.push({ id, title, cat, icon, kind: 'count', target, step, unit: str(t.unit, 20) || 'разів', value });
+      } else {
+        tasks.push({ id, title, cat, icon, kind: 'check', done: t.done === true, note: str(t.note, 40) });
+      }
+    });
+    const longs = [];
+    (Array.isArray(o.longs) ? o.longs : []).slice(0, 100).forEach((g, i) => {
+      if (!g || typeof g !== 'object') return;
+      const title = str(g.title, 80).trim();
+      if (!title || !fin(g.total) || g.total <= 0) return;
+      longs.push({ id: str(g.id, 60) || 'R' + i + '-' + Date.now(), title, icon: typeof g.icon === 'string' && this.I[g.icon] ? g.icon : 'target', total: Math.round(g.total), value: fin(g.value) && g.value > 0 ? Math.round(g.value) : 0, unit: str(g.unit, 20) || 'разів', start: fin(g.start) ? g.start : this.today.getTime(), end: fin(g.end) ? g.end : this.today.getTime() });
+    });
+    const history = {};
+    const h = o.history && typeof o.history === 'object' ? o.history : {};
+    Object.keys(h).slice(0, 5000).forEach((k) => {
+      const d = h[k];
+      if (!okKey(k) || !d || typeof d !== 'object' || !fin(d.frac)) return;
+      const cats = {};
+      if (d.cats && typeof d.cats === 'object') this.ORDER.forEach((c) => { if (fin(d.cats[c])) cats[c] = Math.max(0, Math.min(1, d.cats[c])); });
+      history[k] = { has: d.has !== false, frac: Math.max(0, Math.min(1, d.frac)), done: fin(d.done) ? Math.max(0, Math.round(d.done)) : 0, total: fin(d.total) ? Math.max(0, Math.round(d.total)) : 0, cats };
+    });
+    if (!tasks.length && !longs.length && !Object.keys(history).length) return null;
+    const date = typeof o.date === 'string' && okKey(o.date) ? o.date : null;
+    return { tasks, longs, history, date, theme: o.theme === 'light' ? 'light' : o.theme === 'dark' ? 'dark' : null };
+  }
+  confirmImport() {
+    const r = this.state.imp;
+    if (!r) return;
+    try { if (this.STORE && typeof localStorage !== 'undefined') localStorage.setItem(this.STORE + '-before-import', localStorage.getItem(this.STORE) || ''); } catch (e) {}
+    let tasks = r.tasks.map((t) => this.migrateTask(t));
+    const history = Object.assign({}, this.history, r.history);
+    if (r.date && r.date !== this.key(this.today)) {
+      const past = this.todayData(tasks);
+      if (past.has && !history[r.date]) history[r.date] = past;
+      tasks = tasks.map((t) => (t.kind === 'count' ? Object.assign({}, t, { value: 0 }) : Object.assign({}, t, { done: false })));
+    }
+    this.history = history;
+    const patch = { tasks, longs: r.longs, imp: null, bkMsg: 'Прогрес відновлено з копії.', bkErr: false, editing: false, undo: null };
+    if (r.theme) patch.theme = r.theme;
+    this.setState(patch);
+  }
+  backupVM() {
+    const s = this.state, k = s.lastBackup;
+    let last = 'Копію ще не зберігали', lastColor = 'var(--text3)';
+    if (k) {
+      const d = this.fromKey(k), days = Math.round((this.today.getTime() - d.getTime()) / 86400000);
+      last = 'Остання копія: ' + (days <= 0 ? 'сьогодні' : days === 1 ? 'вчора' : d.getDate() + ' ' + this.MG[d.getMonth()]);
+      lastColor = days > 7 ? 'var(--accentText)' : 'var(--up)';
+    }
+    return { last, lastColor, hasMsg: !!s.bkMsg, msg: s.bkMsg, msgColor: s.bkErr ? 'var(--danger)' : 'var(--text2)' };
+  }
+  impVM() {
+    const r = this.state.imp;
+    if (!r) return { tasks: 0, longs: 0, days: 0, text: '' };
+    const when = r.date ? ' від ' + this.fromKey(r.date).getDate() + ' ' + this.MG[this.fromKey(r.date).getMonth()] : '';
+    return { tasks: r.tasks.length, longs: r.longs.length, days: Object.keys(r.history).length, text: 'Щоденні цілі й цілі на термін з копії' + when + ' замінять поточні. Історію днів буде обʼєднано, тож жоден день не загубиться.' };
+  }
   renderVals() {
     const s = this.state, I = this.I, tasks = s.tasks, td = this.todayData(tasks);
     const todayT = this.today.getTime();
@@ -729,6 +859,7 @@ class Component extends DCLogic {
       editIcon: s.editing ? 'M20 6L9 17l-5-5' : 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
       editBg: s.editing ? 'var(--accent)' : 'var(--surface)', editFg: s.editing ? 'var(--onAccent)' : 'var(--text)',
       logOpen: !!this.logVM(), log: this.logVM() || {}, closeLog: () => this.setState({ logId: null, logVal: '', logTarget: null }), saveLog: (e) => this.saveLog(e),
+      bk: this.backupVM(), imp: this.impVM(), impOpen: !!s.imp, exportBackup: () => this.exportBackup(), importFile: (e) => this.importFile(e), confirmImport: () => this.confirmImport(), cancelImport: () => this.setState({ imp: null }),
       undoOn: !!s.undo, undoText: s.undo ? '«' + s.undo.item.title + '» прибрано' : '', undoRemove: () => this.undoRemove(),
       openSheet: () => this.openSheet(), closeSheet: () => this.setState({ sheet: false }), sheet: s.sheet, presets,
       chips: this.ORDER.map((c) => { const on = s.sheetCat === c; return { name: this.CATS[c], pressed: on ? 'true' : 'false', bg: on ? 'var(--' + c + 'Bg)' : 'var(--surface2)', fg: on ? 'var(--text)' : 'var(--text2)', ring: on ? 'var(--' + c + ')' : 'transparent', pick: () => this.setState({ sheetCat: c }) }; }),

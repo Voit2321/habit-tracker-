@@ -667,6 +667,32 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <button onClick="{{goToday}}" style="margin-top: 4px; height: 48px; padding: 0 22px; border-radius: 14px; background: var(--accent); color: var(--onAccent); font-size: 15px; font-weight: 700">До задач на сьогодні</button>
 </div>
 </sc-if>
+<div class="glass" style="background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-start; gap: 14px">
+<div style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--accentSoft); color: var(--accentText); display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4"></path></svg>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Резервна копія</h2>
+<span style="font-size: 13px; line-height: 1.45; color: var(--text2)">Прогрес зберігається лише на цьому пристрої. Збережіть копію у файл, щоб нічого не загубити.</span>
+<span style="font-size: 13px; font-weight: 600; color: {{bk.lastColor}}">{{bk.last}}</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{exportBackup}}" style="height: 48px; padding: 0 10px; border-radius: 14px; background: var(--accent); color: var(--onAccent); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+<span>Зберегти</span>
+</button>
+<label style="position: relative; height: 48px; padding: 0 10px; border-radius: 14px; background: var(--accentSoft); color: var(--accentText); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"></path></svg>
+<span>Відновити</span>
+<input type="file" accept=".json,application/json,text/plain" onChange="{{importFile}}" aria-label="Відновити прогрес з файлу резервної копії" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+</div>
+<sc-if value="{{bk.hasMsg}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; font-size: 13px; line-height: 1.45; font-weight: 600; color: {{bk.msgColor}}">{{bk.msg}}</p>
+</sc-if>
+</div>
 </section>
 </sc-if>
 
@@ -698,6 +724,26 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <div class="toast-up" role="status" style="position: absolute; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 20px; background: var(--toast); color: var(--toastText); box-shadow: 0 12px 32px rgba(0,0,0,.3)">
 <span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.4">{{undoText}}</span>
 <button onClick="{{undoRemove}}" style="flex: none; height: 44px; padding: 0 16px; border-radius: 14px; font-size: 14px; font-weight: 700; color: var(--toastAction)">Повернути</button>
+</div>
+</sc-if>
+
+<sc-if value="{{impOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<button class="fade-in" onClick="{{cancelImport}}" aria-label="Закрити" style="position: absolute; inset: 0; width: 100%; height: 100%; background: var(--overlay); transform: none"></button>
+<div class="sheet-in" role="dialog" aria-label="Відновити з резервної копії" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--solid); box-shadow: 0 -12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--calTrack)"></span>
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">Відновити з копії?</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 12px; border-radius: 16px; background: var(--surface2); display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{imp.tasks}}</strong><span style="font-size: 12px; line-height: 1.35; color: var(--text2)">щоденних цілей</span></div>
+<div style="padding: 12px; border-radius: 16px; background: var(--surface2); display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{imp.longs}}</strong><span style="font-size: 12px; line-height: 1.35; color: var(--text2)">цілей на термін</span></div>
+<div style="padding: 12px; border-radius: 16px; background: var(--surface2); display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{imp.days}}</strong><span style="font-size: 12px; line-height: 1.35; color: var(--text2)">днів історії</span></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text2)">{{imp.text}}</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{cancelImport}}" style="height: 52px; border-radius: 16px; background: var(--surface2); color: var(--text); font-size: 15px; font-weight: 700">Скасувати</button>
+<button onClick="{{confirmImport}}" style="height: 52px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 15px; font-weight: 700">Відновити</button>
+</div>
+</div>
 </div>
 </sc-if>
 
