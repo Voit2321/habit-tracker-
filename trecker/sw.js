@@ -1,5 +1,5 @@
 // Версія кешу. Змінюйте її при кожному оновленні файлів, тоді телефон завантажить нові.
-const VERSION = 'habit-v4';
+const VERSION = 'habit-v5';
 const SHELL = ['./', './index.html', './app.js', './engine.js', './preact.min.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
