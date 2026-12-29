@@ -255,7 +255,7 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <button class="glass" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg>
 </button>
-<sc-if value="{{hasLongs}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{canEditGoals}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{toggleEdit}}" aria-label="{{editLabel}}" aria-pressed="{{editPressed}}" style="width: 44px; height: 44px; border-radius: 50%; background: {{editBg}}; color: {{editFg}}; border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{editIcon}}"></path></svg>
 </button>
@@ -270,6 +270,13 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 </div>
 </sc-if>
 
+<div role="group" aria-label="Вид цілей" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 16px; background: var(--surface2)">
+<span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 2); height: 40px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.14); transform: translateX({{goalsSegX}}); transition: transform .3s cubic-bezier(.2,.8,.2,1)"></span>
+<sc-for list="{{goalsSeg}}" as="gs" hint-placeholder-count="2">
+<button onClick="{{gs.pick}}" aria-pressed="{{gs.pressed}}" style="position: relative; height: 40px; border-radius: 12px; font-size: 15px; font-weight: 600; color: {{gs.fg}}">{{gs.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{viewLongs}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{hasLongs}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{longKpis}}" as="lk" hint-placeholder-count="3">
@@ -371,6 +378,78 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 </div>
 <h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Поки без великих цілей</h2>
 <p style="margin: 0; max-width: 290px; font-size: 15px; line-height: 1.5; color: var(--text2)">Поставте ціль, наприклад «500 км за рік», і записуйте прогрес потроху. Тут буде видно, скільки треба на тиждень, щоб встигнути.</p>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{viewDreams}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{dreams}}" as="dr" hint-placeholder-count="2">
+<div data-drag="dream" style="position: relative">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 0; width: 0; opacity: 0; border-radius: 26px; background: var(--danger); color: #FFFFFF; overflow: hidden; display: flex; align-items: center; justify-content: flex-end; padding-right: 22px; gap: 8px; white-space: nowrap; font-size: 14px; font-weight: 700; pointer-events: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"></path></svg>
+<span>Прибрати</span>
+</div>
+<div class="glass" onPointerDown="{{dr.swipe}}" style="position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 26px; display: flex; flex-direction: column">
+<sc-if value="{{dr.hasPhoto}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{dr.openView}}" aria-label="{{dr.viewLabel}}" style="display: block; width: 100%; padding: 0; background: var(--surface2)">
+<img src="{{dr.photo}}" alt="" style="display: block; width: 100%; height: 240px; object-fit: cover">
+</button>
+</sc-if>
+<sc-if value="{{dr.noPhoto}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{dr.openVision}}" aria-label="{{dr.addPhotoLabel}}" style="height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--heroBg), var(--surface2); color: var(--accentText); font-size: 14px; font-weight: 600">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3zM21 15l-5-5L5 20"></path></svg>
+Додати фото
+</button>
+</sc-if>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 17px; font-weight: 700; line-height: 1.3">{{dr.title}}</span>
+<span style="font-size: 13px; color: var(--text2)">{{dr.endText}}</span>
+</div>
+<sc-if value="{{dr.editing}}" hint-placeholder-val="{{ false }}">
+<button class="fade-in" data-handle="{{dr.handleId}}" onPointerDown="{{dr.drag}}" onKeyDown="{{dr.dragKey}}" aria-label="{{dr.dragLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--surface2); color: var(--text2); display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></svg>
+</button>
+<button class="fade-in" onClick="{{dr.remove}}" aria-label="{{dr.removeLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--dangerSoft); color: var(--danger); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"></path></svg>
+</button>
+</sc-if>
+</div>
+<sc-if value="{{dr.hasCaption}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; padding: 2px 4px 2px 12px; border-left: 3px solid var(--accent); font-size: 15px; line-height: 1.5; color: var(--text); white-space: pre-line; overflow-wrap: anywhere">{{dr.caption}}</p>
+</sc-if>
+<sc-if value="{{dr.editing}}" hint-placeholder-val="{{ false }}">
+<button class="fade-in" onClick="{{dr.openVision}}" aria-label="{{dr.visionLabel}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 12px; background: var(--accentSoft); color: var(--accentText); font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3zM21 15l-5-5L5 20"></path></svg>
+Змінити фото й текст
+</button>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{hasDreams}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{openDream}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 16px; border: 1.5px dashed var(--ctrl); color: var(--text2); font-size: 14px; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+Нова мрія
+</button>
+</sc-if>
+</sc-if>
+<sc-if value="{{noDreams}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 24px 12px">
+<div class="float" aria-hidden="true" style="width: 132px; height: 132px; border-radius: 36px; background: var(--heroBg), var(--surface2); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--accentText)">
+<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3zM21 15l-5-5L5 20"></path></svg>
+</div>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Мрії без цифр</h2>
+<p style="margin: 0; max-width: 290px; font-size: 15px; line-height: 1.5; color: var(--text2)">Тіло мрії, поїздка, нова кімната. Додайте фото й кілька слів, щоб щодня бачити, до чого йдете.</p>
+<button onClick="{{openDream}}" style="margin-top: 4px; height: 52px; padding: 0 24px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+Додати мрію
+</button>
+</div>
+</sc-if>
 </div>
 </sc-if>
 </section>
@@ -1010,19 +1089,53 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <sc-if value="{{longSheet}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0">
 <button class="fade-in" onClick="{{closeLong}}" aria-label="Закрити" style="position: absolute; inset: 0; width: 100%; height: 100%; background: var(--overlay); transform: none"></button>
-<form class="sheet-in scroll" role="dialog" aria-label="Ціль на термін" onSubmit="{{saveLong}}" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 790px; overflow-y: auto; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--solid); box-shadow: 0 -12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px">
+<form class="sheet-in scroll" role="dialog" aria-label="{{lf.dialog}}" onSubmit="{{saveLong}}" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 790px; overflow-y: auto; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--solid); box-shadow: 0 -12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px">
 <span aria-hidden="true" style="align-self: center; flex: none; width: 40px; height: 5px; border-radius: 3px; background: var(--calTrack)"></span>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">Ціль на термін</h2>
-<span style="font-size: 14px; line-height: 1.45; color: var(--text2)">Загальна кількість, яку ви набиратимете потроху.</span>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 22px; font-weight: 700">{{lf.head}}</h2>
+<span style="font-size: 14px; line-height: 1.45; color: var(--text2)">{{lf.sub}}</span>
+</div>
+<div role="group" aria-label="Вид цілі" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 16px; background: var(--surface2); flex: none">
+<span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 2); height: 40px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.14); transform: translateX({{lf.kindX}}); transition: transform .3s cubic-bezier(.2,.8,.2,1)"></span>
+<sc-for list="{{lf.kinds}}" as="kk" hint-placeholder-count="2">
+<button type="button" onClick="{{kk.pick}}" aria-pressed="{{kk.pressed}}" style="position: relative; height: 40px; border-radius: 12px; font-size: 15px; font-weight: 600; color: {{kk.fg}}">{{kk.label}}</button>
+</sc-for>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="longName" style="font-size: 13px; font-weight: 600; color: var(--text2)">Назва</label>
 <input id="longName" type="text" value="{{lf.title}}" onChange="{{lf.setTitle}}" placeholder="Наприклад, пробігти за рік" maxLength="40" autoComplete="off" style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; outline-color: var(--accent)">
 </div>
+<sc-if value="{{lf.isDream}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: var(--text2)">{{lf.photoHead}}</span>
+<sc-if value="{{lf.hasPhoto}}" hint-placeholder-val="{{ false }}">
+<img src="{{lf.photo}}" alt="Вибране фото" style="display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 18px; background: var(--surface2)">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="position: relative; height: 44px; border-radius: 12px; background: var(--accentSoft); color: var(--accentText); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer">
+Інше фото
+<input type="file" accept="image/*" onChange="{{lf.pickPhoto}}" aria-label="Вибрати інше фото" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+<button type="button" onClick="{{lf.clearPhoto}}" style="height: 44px; border-radius: 12px; background: var(--dangerSoft); color: var(--danger); font-size: 14px; font-weight: 700">Прибрати фото</button>
+</div>
+</sc-if>
+<sc-if value="{{lf.noPhoto}}" hint-placeholder-val="{{ true }}">
+<label style="position: relative; height: 110px; border-radius: 18px; border: 1.5px dashed var(--ctrl); color: var(--text2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accentText)"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3zM21 15l-5-5L5 20"></path></svg>
+<span>{{lf.pickText}}</span>
+<input type="file" accept="image/*" onChange="{{lf.pickPhoto}}" aria-label="Додати фото до цілі" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+</sc-if>
+<label for="longCaption" style="margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--text2)">Текст під фото</label>
+<textarea id="longCaption" value="{{lf.caption}}" onInput="{{lf.setCaption}}" maxLength="300" rows="3" placeholder="{{lf.capPh}}" style="min-height: 88px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; line-height: 1.45; resize: none; outline-color: var(--accent)"></textarea>
+<sc-if value="{{lf.hasErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--danger)">{{lf.err}}</p>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{lf.isCount}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<label for="longTotal" style="font-size: 13px; font-weight: 600; color: var(--text2)">Загальна кількість</label>
+<label for="longTotal" style="font-size: 13px; font-weight: 600; color: var(--text2)">Кількість, необовʼязково</label>
 <input id="longTotal" type="text" onFocus="{{selectAll}}" inputMode="numeric" pattern="[0-9]*" value="{{lf.total}}" onChange="{{lf.setTotal}}" placeholder="500" maxLength="6" autoComplete="off" style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font-family: 'Unbounded', 'Onest', sans-serif; font-size: 18px; font-weight: 700; outline-color: var(--accent)">
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -1030,8 +1143,12 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <input id="longUnit" type="text" value="{{lf.unit}}" onChange="{{lf.setUnit}}" placeholder="км" maxLength="14" autoComplete="off" style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; outline-color: var(--accent)">
 </div>
 </div>
+</sc-if>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; font-weight: 600; color: var(--text2)">Термін</span>
+<sc-if value="{{lf.isDream}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{lf.pickNone}}" aria-pressed="{{lf.nonePressed}}" style="height: 44px; border-radius: 12px; font-size: 14px; font-weight: 600; background: {{lf.noneBg}}; color: {{lf.noneFg}}; box-shadow: inset 0 0 0 1.5px {{lf.noneRing}}">Без терміну</button>
+</sc-if>
 <div role="group" aria-label="Термін" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{lf.periods}}" as="pp" hint-placeholder-count="4">
 <button type="button" onClick="{{pp.pick}}" aria-pressed="{{pp.pressed}}" style="height: 44px; border-radius: 12px; font-size: 14px; font-weight: 600; background: {{pp.bg}}; color: {{pp.fg}}; box-shadow: inset 0 0 0 1.5px {{pp.ring}}">{{pp.label}}</button>
@@ -1044,7 +1161,34 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <span style="font-size: 14px; font-weight: 600">{{lf.preview}}</span>
 <span style="font-size: 13px; color: var(--text2)">{{lf.previewPace}}</span>
 </div>
-<button type="submit" class="step-minus" disabled="{{lf.invalid}}" style="flex: none; height: 52px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700">Створити ціль</button>
+<sc-if value="{{lf.isCount}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: var(--text2)">{{lf.photoHead}}</span>
+<sc-if value="{{lf.hasPhoto}}" hint-placeholder-val="{{ false }}">
+<img src="{{lf.photo}}" alt="Вибране фото" style="display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 18px; background: var(--surface2)">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="position: relative; height: 44px; border-radius: 12px; background: var(--accentSoft); color: var(--accentText); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer">
+Інше фото
+<input type="file" accept="image/*" onChange="{{lf.pickPhoto}}" aria-label="Вибрати інше фото" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+<button type="button" onClick="{{lf.clearPhoto}}" style="height: 44px; border-radius: 12px; background: var(--dangerSoft); color: var(--danger); font-size: 14px; font-weight: 700">Прибрати фото</button>
+</div>
+</sc-if>
+<sc-if value="{{lf.noPhoto}}" hint-placeholder-val="{{ true }}">
+<label style="position: relative; height: 110px; border-radius: 18px; border: 1.5px dashed var(--ctrl); color: var(--text2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accentText)"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3zM21 15l-5-5L5 20"></path></svg>
+<span>{{lf.pickText}}</span>
+<input type="file" accept="image/*" onChange="{{lf.pickPhoto}}" aria-label="Додати фото до цілі" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+</sc-if>
+<label for="longCaption2" style="margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--text2)">Текст під фото</label>
+<textarea id="longCaption2" value="{{lf.caption}}" onInput="{{lf.setCaption}}" maxLength="300" rows="3" placeholder="{{lf.capPh}}" style="min-height: 88px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; line-height: 1.45; resize: none; outline-color: var(--accent)"></textarea>
+<sc-if value="{{lf.hasErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--danger)">{{lf.err}}</p>
+</sc-if>
+</div>
+</sc-if>
+<button type="submit" class="step-minus" disabled="{{lf.invalid}}" style="flex: none; height: 52px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 16px; font-weight: 700">{{lf.submit}}</button>
 <button type="button" onClick="{{closeLong}}" style="flex: none; height: 52px; border-radius: 16px; border: 1px solid var(--line); font-size: 16px; font-weight: 600; color: var(--text)">Скасувати</button>
 </form>
 </div>
