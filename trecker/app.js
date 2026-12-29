@@ -35,6 +35,7 @@ class Component extends DCLogic {
     this.CAT_ICON = { sport: 'dumbbell', work: 'briefcase', study: 'book', health: 'heart' };
     // Версія застосунку й список змін: нову версію дописуйте першою в цей список.
     this.CHANGELOG = [
+      { v: '1.7', date: '29 грудня 2026', items: ['Кроки всередині цілі: розбийте ціль на підпункти, кожен зі своєю галочкою', 'Серія для кожної цілі: скільки днів поспіль її виконано', 'Порядок цілей: у режимі редагування перетягніть картку за ручку'] },
       { v: '1.6', date: '27 грудня 2026', items: ['Ціль можна прибрати свайпом вліво, а потім повернути кнопкою «Повернути»'] },
       { v: '1.5', date: '27 грудня 2026', items: ['Номер версії й список змін унизу вкладки «Історія»'] },
       { v: '1.4', date: '27 грудня 2026', items: ['Практичніші готові цілі для роботи й навчання'] },
@@ -76,12 +77,12 @@ class Component extends DCLogic {
       editing: false, undo: null, logId: null, logKind: 'task', logMode: 'add', logVal: '', logTarget: null,
       longs: saved && Array.isArray(saved.longs) ? saved.longs : [], longSheet: false, lform: this.freshLong(),
       sheet: false, toast: false, sheetCat: 'sport', sheetMode: 'presets', form: this.freshForm(),
-      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null, verOpen: false,
+      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null, verOpen: false, stepsId: null, stepDraft: '',
       viewY: this.today.getFullYear(), viewM: this.today.getMonth(), selT: this.today.getTime()
     };
   }
 
-  resetTask(t) { const c = Object.assign({}, t); if (c.kind === 'count') c.value = 0; else c.done = false; return c; }
+  resetTask(t) { return this.dayReset(t); }
   load() {
     let raw = null;
     try { raw = localStorage.getItem(this.STORE); } catch (e) { return null; }
@@ -140,7 +141,7 @@ class Component extends DCLogic {
       { id: 'squat', title: 'Присідання', cat: 'sport', icon: 'dumbbell', kind: 'count', target: 30, step: 5, unit: 'разів', value: 15 },
       { id: 'run', title: 'Ранкова пробіжка', cat: 'sport', icon: 'activity', kind: 'count', target: 3, step: 1, unit: 'км', value: 3 },
       { id: 'mail', title: 'Розібрати пошту', cat: 'work', icon: 'mail', kind: 'check', done: true, note: '15 хв' },
-      { id: 'report', title: 'Звіт по проєкту', cat: 'work', icon: 'file', kind: 'check', done: false, note: 'До 18:00' },
+      { id: 'report', title: 'Звіт по проєкту', cat: 'work', icon: 'file', kind: 'check', done: false, note: 'До 18:00', steps: [{ id: 'r1', text: 'Зібрати дані', done: true }, { id: 'r2', text: 'Написати висновки', done: false }, { id: 'r3', text: 'Надіслати керівнику', done: false }] },
       { id: 'lecture', title: 'Лекція з алгоритмів', cat: 'study', icon: 'book', kind: 'check', done: true, note: '9:00' },
       { id: 'english', title: 'Англійська', cat: 'study', icon: 'chat', kind: 'check', done: false, note: '30 хв' },
       { id: 'water', title: 'Вода', cat: 'health', icon: 'droplet', kind: 'count', target: 8, step: 1, unit: 'склянок', value: 8 },
@@ -201,7 +202,8 @@ class Component extends DCLogic {
       aria: g.title + ': ' + g.value + ' з ' + g.total + ' ' + g.unit + ', ' + Math.round(f * 100) + '%. ' + status,
       editing: this.state.editing, canLog: !this.state.editing,
       openLog: () => this.setState({ logId: g.id, logKind: 'long', logMode: 'add', logVal: '', logTarget: null, toast: false }),
-      logLabel: 'Записати прогрес: ' + g.title, removeLabel: 'Прибрати ціль: ' + g.title, remove: () => this.removeLong(g.id), swipe: (e) => this.swipeStart(e, 'long', g.id)
+      logLabel: 'Записати прогрес: ' + g.title, removeLabel: 'Прибрати ціль: ' + g.title, remove: () => this.removeLong(g.id), swipe: (e) => this.swipeStart(e, 'long', g.id),
+      handleId: 'long-' + g.id, dragLabel: 'Змінити порядок: ' + g.title + '. Перетягніть або натискайте стрілки вгору і вниз', drag: (e) => this.dragStart(e, 'long', g.id), dragKey: (e) => this.dragKey(e, 'long', g.id)
     };
   }
   presetList() {
@@ -338,7 +340,7 @@ class Component extends DCLogic {
     const tasks = this.state.tasks.filter((t) => t.id !== id);
     clearTimeout(this.undoT);
     this.undoT = setTimeout(() => this.setState({ undo: null }), 5000);
-    this.setState({ tasks, undo: { kind: 'task', item: task, idx }, toast: false, editing: tasks.length ? this.state.editing : false });
+    this.setState({ tasks, undo: { kind: 'task', item: task, idx }, toast: false, stepsId: this.state.stepsId === id ? null : this.state.stepsId, editing: tasks.length ? this.state.editing : false });
   }
   undoRemove() {
     const u = this.state.undo;
@@ -370,7 +372,12 @@ class Component extends DCLogic {
   pint(f) { if (f >= 1) return 100; if (f <= 0) return 0; return Math.min(99, Math.round(f * 100)); }
   pl(n, one, few, many) { const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
   ofTasks(n) { return (n % 10 === 1 && n % 100 !== 11) ? 'задачі' : 'задач'; }
-  prog(t) { return t.kind === 'count' ? Math.min(1, t.value / t.target) : (t.done ? 1 : 0); }
+  prog(t) {
+    if (t.kind === 'count') return Math.min(1, t.value / t.target);
+    if (Array.isArray(t.steps) && t.steps.length) return t.steps.filter((x) => x.done).length / t.steps.length;
+    return t.done ? 1 : 0;
+  }
+  dayReset(t) { const c = Object.assign({}, t); if (c.kind === 'count') c.value = 0; else { c.done = false; if (Array.isArray(c.steps)) c.steps = c.steps.map((x) => Object.assign({}, x, { done: false })); } return c; }
 
   buildHistory(empty) {
     const h = {};
@@ -385,7 +392,8 @@ class Component extends DCLogic {
         if (v.every((z) => z === 1)) v[3] = 0.5;
       }
       const cats = { sport: (v[0] + v[1]) / 2, work: (v[2] + v[3]) / 2, study: (v[4] + v[5]) / 2, health: (v[6] + v[7]) / 2 };
-      h[this.key(this.shift(this.today, -i))] = { has: true, frac: v.reduce((a, b) => a + b, 0) / 8, done: v.filter((z) => z === 1).length, total: 8, cats };
+      const ids = ['squat', 'run', 'mail', 'report', 'lecture', 'english', 'water', 'meditate'].filter((x, k) => v[k] === 1);
+      h[this.key(this.shift(this.today, -i))] = { has: true, frac: v.reduce((a, b) => a + b, 0) / 8, done: v.filter((z) => z === 1).length, total: 8, cats, ids };
     }
     return h;
   }
@@ -409,7 +417,7 @@ class Component extends DCLogic {
     tasks.forEach((t) => { const pr = this.prog(t); sum += pr; if (pr >= 1) done++; (cs[t.cat] = cs[t.cat] || []).push(pr); });
     const cats = {};
     Object.keys(cs).forEach((k) => { cats[k] = cs[k].reduce((a, b) => a + b, 0) / cs[k].length; });
-    return { has: true, frac: sum / total, done, total, cats };
+    return { has: true, frac: sum / total, done, total, cats, ids: tasks.filter((t) => this.prog(t) >= 1).map((t) => t.id) };
   }
   dayInfo(i, tasks) { return i === 0 ? this.todayData(tasks) : (this.history[this.key(this.shift(this.today, -i))] || null); }
 
@@ -502,7 +510,137 @@ class Component extends DCLogic {
     } else if (after < 1) patch.toast = false;
     this.setState(patch);
   }
-  toggle(id) { this.updateTask(id, (t) => { t.done = !t.done; return t; }); }
+  toggle(id) {
+    this.updateTask(id, (t) => {
+      const nd = !(this.prog(t) >= 1);
+      t.done = nd;
+      if (Array.isArray(t.steps) && t.steps.length) t.steps = t.steps.map((x) => Object.assign({}, x, { done: nd }));
+      return t;
+    });
+  }
+  toggleStep(id, sid) {
+    this.updateTask(id, (t) => {
+      t.steps = (t.steps || []).map((x) => (x.id === sid ? Object.assign({}, x, { done: !x.done }) : x));
+      t.done = t.steps.length > 0 && t.steps.every((x) => x.done);
+      return t;
+    });
+  }
+  addStep(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const id = this.state.stepsId, text = (this.state.stepDraft || '').trim().slice(0, 60);
+    if (!id || !text) return;
+    const cur = this.state.tasks.find((t) => t.id === id);
+    if (!cur || (cur.steps || []).length >= 12) return;
+    this.updateTask(id, (t) => {
+      t.steps = (t.steps || []).concat([{ id: 's' + (++this.cid) + '-' + Date.now(), text, done: false }]);
+      t.done = false;
+      return t;
+    });
+    this.setState({ stepDraft: '' });
+    setTimeout(() => { try { const f = document.getElementById('stepName'); if (f) f.focus(); } catch (x) {} }, 30);
+  }
+  removeStep(id, sid) {
+    this.updateTask(id, (t) => {
+      const steps = (t.steps || []).filter((x) => x.id !== sid);
+      if (steps.length) { t.steps = steps; t.done = steps.every((x) => x.done); } else delete t.steps;
+      return t;
+    });
+  }
+  stepsVM() {
+    const t = this.state.tasks.find((x) => x.id === this.state.stepsId);
+    if (!t) return { dialog: 'Кроки', title: '', has: false, empty: true, steps: [], canAdd: false, addDisabled: true, addOp: '.5' };
+    const steps = (t.steps || []).map((x, i) => ({ n: (i + 1) + '.', text: x.text, removeLabel: 'Прибрати крок: ' + x.text, remove: () => this.removeStep(t.id, x.id) }));
+    const blank = !(this.state.stepDraft || '').trim();
+    return { dialog: 'Кроки цілі ' + t.title, title: t.title, has: steps.length > 0, empty: steps.length === 0, steps, canAdd: steps.length < 12, addDisabled: blank, addOp: blank ? '.5' : '1' };
+  }
+  goalStreak(t) {
+    let cur = 0;
+    for (let i = 1; i <= this.BACK; i++) {
+      const d = this.history[this.key(this.shift(this.today, -i))];
+      if (d && Array.isArray(d.ids) && d.ids.indexOf(t.id) >= 0) cur++; else break;
+    }
+    if (this.prog(t) >= 1) cur++;
+    return cur;
+  }
+  moveItem(kind, id, to) {
+    if (kind === 'long') {
+      const arr = this.state.longs.slice(), from = arr.findIndex((g) => g.id === id);
+      if (from < 0 || to < 0 || to >= arr.length || to === from) return;
+      const it = arr.splice(from, 1)[0]; arr.splice(to, 0, it);
+      this.setState({ longs: arr });
+      return;
+    }
+    const tasks = this.state.tasks, t = tasks.find((x) => x.id === id);
+    if (!t) return;
+    const list = tasks.filter((x) => x.cat === t.cat), from = list.indexOf(t);
+    if (from < 0 || to < 0 || to >= list.length || to === from) return;
+    list.splice(from, 1); list.splice(to, 0, t);
+    const out = [];
+    this.ORDER.forEach((c) => { (c === t.cat ? list : tasks.filter((x) => x.cat === c)).forEach((x) => out.push(x)); });
+    tasks.forEach((x) => { if (out.indexOf(x) < 0) out.push(x); });
+    this.setState({ tasks: out });
+  }
+  dragKey(e, kind, id) {
+    if (!e || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    const dir = e.key === 'ArrowUp' ? -1 : 1;
+    let idx;
+    if (kind === 'long') idx = this.state.longs.findIndex((g) => g.id === id);
+    else { const t = this.state.tasks.find((x) => x.id === id); idx = t ? this.state.tasks.filter((x) => x.cat === t.cat).indexOf(t) : -1; }
+    if (idx < 0) return;
+    this.moveItem(kind, id, idx + dir);
+    setTimeout(() => { try { const h = document.querySelector('[data-handle="' + kind + '-' + id + '"]'); if (h) h.focus(); } catch (x) {} }, 40);
+  }
+  dragStart(e, kind, id) {
+    if (!e || (e.button != null && e.button > 0)) return;
+    const handle = e.currentTarget;
+    let wrap = handle;
+    while (wrap && !(wrap.getAttribute && wrap.getAttribute('data-drag'))) wrap = wrap.parentElement;
+    if (!wrap || !wrap.parentElement) return;
+    if (e.cancelable) e.preventDefault();
+    const sibs = Array.prototype.filter.call(wrap.parentElement.children, (n) => n.getAttribute && n.getAttribute('data-drag') === kind);
+    const from = sibs.indexOf(wrap);
+    if (from < 0 || sibs.length < 2) return;
+    const rects = sibs.map((n) => n.getBoundingClientRect());
+    const gap = Math.max(0, rects[1].top - rects[0].bottom);
+    const h = rects[from].height + gap;
+    const minDy = rects[0].top - rects[from].top, maxDy = rects[sibs.length - 1].bottom - rects[from].bottom;
+    const sy = e.clientY, pid = e.pointerId;
+    try { handle.setPointerCapture(pid); } catch (x) {}
+    wrap.style.zIndex = '5'; wrap.style.transition = 'none';
+    sibs.forEach((n) => { if (n !== wrap) n.style.transition = 'transform .18s cubic-bezier(.2,.8,.2,1)'; });
+    let to = from, moved = false;
+    const mv = (ev) => {
+      if (ev.pointerId !== pid) return;
+      if (ev.cancelable) ev.preventDefault();
+      const dy = Math.max(minDy, Math.min(maxDy, ev.clientY - sy));
+      if (Math.abs(dy) > 3) moved = true;
+      wrap.style.transform = 'translateY(' + dy + 'px) scale(1.02)';
+      const c = rects[from].top + rects[from].height / 2 + dy;
+      to = from;
+      for (let j = 0; j < sibs.length; j++) {
+        const mid = rects[j].top + rects[j].height / 2;
+        if (j < from && c <= mid + 1) { to = j; break; }
+      }
+      for (let j = sibs.length - 1; j > from; j--) {
+        const mid = rects[j].top + rects[j].height / 2;
+        if (c >= mid - 1) { to = j; break; }
+      }
+      sibs.forEach((n, j) => {
+        if (n === wrap) return;
+        n.style.transform = (from < j && j <= to) ? 'translateY(' + (-h) + 'px)' : (to <= j && j < from) ? 'translateY(' + h + 'px)' : '';
+      });
+    };
+    const fin = (ev) => {
+      if (ev.pointerId !== pid) return;
+      window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', fin); window.removeEventListener('pointercancel', fin);
+      sibs.forEach((n) => { n.style.transition = 'none'; n.style.transform = ''; n.style.zIndex = ''; });
+      if (moved && to !== from && ev.type === 'pointerup') this.moveItem(kind, id, to);
+    };
+    window.addEventListener('pointermove', mv);
+    window.addEventListener('pointerup', fin);
+    window.addEventListener('pointercancel', fin);
+  }
   step(id, dir) { this.updateTask(id, (t) => { t.value = Math.max(0, Math.min(99999, t.value + dir * (t.step || 1))); return t; }); }
   addPreset(id) {
     if (this.state.tasks.some((t) => t.id === id)) return;
@@ -583,13 +721,21 @@ class Component extends DCLogic {
 
   taskVM(t) {
     const pr = this.prog(t), done = pr >= 1, pct = Math.round(pr * 100), isCount = t.kind === 'count', ed = this.state.editing;
+    const stepsArr = !isCount && Array.isArray(t.steps) ? t.steps : [], hasSteps = stepsArr.length > 0, sDone = stepsArr.filter((x) => x.done).length;
+    const streak = this.goalStreak(t);
     return {
+      hasSteps, showBar: isCount || hasSteps, canSteps: !isCount && !ed,
+      stepsLink: hasSteps ? 'Змінити кроки' : 'Додати кроки', stepsLabel: (hasSteps ? 'Змінити кроки: ' : 'Додати кроки: ') + t.title,
+      openSteps: () => this.setState({ stepsId: t.id, stepDraft: '', toast: false }),
+      steps: stepsArr.map((x) => ({ text: x.text, done: !!x.done, pressed: x.done ? 'true' : 'false', label: (x.done ? 'Зняти позначку з кроку: ' : 'Позначити крок виконаним: ') + x.text, toggle: () => this.toggleStep(t.id, x.id), bg: x.done ? 'var(--accent)' : 'transparent', border: x.done ? 'var(--accent)' : 'var(--ctrl)', color: x.done ? 'var(--text2)' : 'var(--text)', deco: x.done ? 'line-through' : 'none' })),
+      hasStreak: streak >= 2, streakText: 'Серія ' + streak + ' ' + this.pl(streak, 'день', 'дні', 'днів') + ' поспіль',
+      handleId: 'task-' + t.id, dragLabel: 'Змінити порядок: ' + t.title + '. Перетягніть або натискайте стрілки вгору і вниз', drag: (e) => this.dragStart(e, 'task', t.id), dragKey: (e) => this.dragKey(e, 'task', t.id),
       editing: ed, showCheck: !isCount && !ed, showCount: isCount && !ed, canLog: isCount && !ed, noLog: !(isCount && !ed),
       openLog: () => this.setState({ logId: t.id, logKind: 'task', logMode: 'add', logVal: '', logTarget: null, toast: false }), logLabel: 'Записати кількість: ' + t.title + ', зараз ' + (t.value || 0) + ' з ' + t.target,
       removeLabel: 'Прибрати ціль: ' + t.title, remove: () => this.removeTask(t.id), swipe: (e) => this.swipeStart(e, 'task', t.id),
       title: t.title, icon: this.I[t.icon], tint: 'var(--' + t.cat + 'Bg)', color: 'var(--' + t.cat + ')',
       isCount, isCheck: !isCount, done, notDone: !done, pct,
-      meta: isCount ? (t.value + ' з ' + t.target + ' ' + t.unit + ' · ' + (t.value > t.target ? '+' + (t.value - t.target) + ' понад мету' : pct + '%')) : t.note,
+      meta: isCount ? (t.value + ' з ' + t.target + ' ' + t.unit + ' · ' + (t.value > t.target ? '+' + (t.value - t.target) + ' понад мету' : pct + '%')) : hasSteps ? (sDone + ' з ' + stepsArr.length + ' ' + (stepsArr.length % 10 === 1 && stepsArr.length % 100 !== 11 ? 'кроку' : 'кроків') + (t.note ? ' · ' + t.note : '')) : t.note,
       titleColor: (!isCount && done) ? 'var(--text2)' : 'var(--text)',
       deco: (!isCount && done) ? 'line-through' : 'none',
       pressed: done ? 'true' : 'false',
@@ -666,7 +812,9 @@ class Component extends DCLogic {
         const value = fin(t.value) && t.value > 0 ? Math.min(99999, Math.round(t.value)) : 0;
         tasks.push({ id, title, cat, icon, kind: 'count', target, step, unit: str(t.unit, 20) || 'разів', value });
       } else {
-        tasks.push({ id, title, cat, icon, kind: 'check', done: t.done === true, note: str(t.note, 40) });
+        const ct = { id, title, cat, icon, kind: 'check', done: t.done === true, note: str(t.note, 40) };
+        if (Array.isArray(t.steps)) { const st = t.steps.slice(0, 12).filter((x) => x && typeof x === 'object' && str(x.text, 60).trim()).map((x, j) => ({ id: str(x.id, 40) || 's' + j + '-' + i, text: str(x.text, 60).trim(), done: x.done === true })); if (st.length) ct.steps = st; }
+        tasks.push(ct);
       }
     });
     const longs = [];
@@ -684,6 +832,7 @@ class Component extends DCLogic {
       const cats = {};
       if (d.cats && typeof d.cats === 'object') this.ORDER.forEach((c) => { if (fin(d.cats[c])) cats[c] = Math.max(0, Math.min(1, d.cats[c])); });
       history[k] = { has: d.has !== false, frac: Math.max(0, Math.min(1, d.frac)), done: fin(d.done) ? Math.max(0, Math.round(d.done)) : 0, total: fin(d.total) ? Math.max(0, Math.round(d.total)) : 0, cats };
+      if (Array.isArray(d.ids)) history[k].ids = d.ids.filter((x) => typeof x === 'string').slice(0, 300).map((x) => x.slice(0, 60));
     });
     if (!tasks.length && !longs.length && !Object.keys(history).length) return null;
     const date = typeof o.date === 'string' && okKey(o.date) ? o.date : null;
@@ -698,7 +847,7 @@ class Component extends DCLogic {
     if (r.date && r.date !== this.key(this.today)) {
       const past = this.todayData(tasks);
       if (past.has && !history[r.date]) history[r.date] = past;
-      tasks = tasks.map((t) => (t.kind === 'count' ? Object.assign({}, t, { value: 0 }) : Object.assign({}, t, { done: false })));
+      tasks = tasks.map((t) => this.dayReset(t));
     }
     this.history = history;
     const patch = { tasks, longs: r.longs, imp: null, bkMsg: 'Прогрес відновлено з копії.', bkErr: false, editing: false, undo: null };
@@ -921,11 +1070,12 @@ class Component extends DCLogic {
       openLong: () => this.setState({ longSheet: true, lform: this.freshLong(), toast: false }), closeLong: () => this.setState({ longSheet: false }),
       longSheet: s.longSheet, saveLong: (e) => this.saveLong(e), lf: this.longFormVM(dark),
       toggleEdit: () => this.setState({ editing: !s.editing, sheet: false }),
-      editLabel: s.editing ? 'Готово' : 'Прибрати цілі', editPressed: s.editing ? 'true' : 'false',
+      editLabel: s.editing ? 'Готово' : 'Редагувати цілі: прибрати або змінити порядок', editPressed: s.editing ? 'true' : 'false',
       editIcon: s.editing ? 'M20 6L9 17l-5-5' : 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
       editBg: s.editing ? 'var(--accent)' : 'var(--surface)', editFg: s.editing ? 'var(--onAccent)' : 'var(--text)',
       logOpen: !!this.logVM(), log: this.logVM() || {}, closeLog: () => this.setState({ logId: null, logVal: '', logTarget: null }), saveLog: (e) => this.saveLog(e),
       verLine: 'Версія ' + this.VERSION + ' · ' + this.CHANGELOG[0].date, verAria: 'Версія ' + this.VERSION + ', показати список змін', verOpen: !!s.verOpen, openVer: () => this.setState({ verOpen: true, toast: false }), closeVer: () => this.setState({ verOpen: false }),
+      stepsOpen: !!s.stepsId, sp: this.stepsVM(), stepDraft: s.stepDraft, closeSteps: () => this.setState({ stepsId: null, stepDraft: '' }), addStep: (e) => this.addStep(e), setStepDraft: (e) => this.setState({ stepDraft: e && e.target ? String(e.target.value).slice(0, 60) : '' }),
       changelog: this.CHANGELOG.map((c, i) => ({ v: c.v, date: c.date, items: c.items, color: i === 0 ? 'var(--accentText)' : 'var(--text)' })),
       bk: this.backupVM(), imp: this.impVM(), impOpen: !!s.imp, exportBackup: () => this.exportBackup(), importFile: (e) => this.importFile(e), confirmImport: () => this.confirmImport(), cancelImport: () => this.setState({ imp: null }),
       undoOn: !!s.undo, undoText: s.undo ? '«' + s.undo.item.title + '» прибрано' : '', undoRemove: () => this.undoRemove(),
