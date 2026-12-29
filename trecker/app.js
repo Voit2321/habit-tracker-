@@ -33,8 +33,10 @@ class Component extends DCLogic {
       sparkle: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM5 3v4M3 5h4M19 17v4M17 19h4'
     };
     this.CAT_ICON = { sport: 'dumbbell', work: 'briefcase', study: 'book', health: 'heart' };
+    this.photos = {};
     // Версія застосунку й список змін: нову версію дописуйте першою в цей список.
     this.CHANGELOG = [
+      { v: '1.8', date: '29 грудня 2026', items: ['Фото й текст у цілі: додайте картинку мрії й нотатку під нею (олівець → «Фото й текст»)', 'Фото стискаються, щоб не забивати памʼять, і потрапляють у резервну копію'] },
       { v: '1.7', date: '29 грудня 2026', items: ['Кроки всередині цілі: розбийте ціль на підпункти, кожен зі своєю галочкою', 'Серія для кожної цілі: скільки днів поспіль її виконано', 'Порядок цілей: у режимі редагування перетягніть картку за ручку'] },
       { v: '1.6', date: '27 грудня 2026', items: ['Ціль можна прибрати свайпом вліво, а потім повернути кнопкою «Повернути»'] },
       { v: '1.5', date: '27 грудня 2026', items: ['Номер версії й список змін унизу вкладки «Історія»'] },
@@ -67,6 +69,16 @@ class Component extends DCLogic {
       if (past.has && saved.date) this.history[saved.date] = past;
       savedTasks = savedTasks.map((t) => this.resetTask(t));
     }
+    try {
+      const refs = {};
+      (savedTasks || []).concat(saved && Array.isArray(saved.longs) ? saved.longs : []).forEach((g) => { if (g && g.photo) refs[g.photo] = 1; });
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (!k || k.indexOf('habit-photo-') !== 0) continue;
+        const id = k.slice(12);
+        if (refs[id]) this.photos[id] = localStorage.getItem(k); else localStorage.removeItem(k);
+      }
+    } catch (e) {}
     this.pieces = this.buildConfetti();
     this.reduce = false; this.timers = []; this.raf = 0; this.toastT = 0;
     const startTab = p.startTab || 'today';
@@ -77,7 +89,7 @@ class Component extends DCLogic {
       editing: false, undo: null, logId: null, logKind: 'task', logMode: 'add', logVal: '', logTarget: null,
       longs: saved && Array.isArray(saved.longs) ? saved.longs : [], longSheet: false, lform: this.freshLong(),
       sheet: false, toast: false, sheetCat: 'sport', sheetMode: 'presets', form: this.freshForm(),
-      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null, verOpen: false, stepsId: null, stepDraft: '',
+      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null, verOpen: false, stepsId: null, stepDraft: '', vis: null, viewOf: null,
       viewY: this.today.getFullYear(), viewM: this.today.getMonth(), selT: this.today.getTime()
     };
   }
@@ -194,7 +206,7 @@ class Component extends DCLogic {
     const ahead = g.value >= expected;
     const status = f >= 1 ? 'Досягнуто' : left === 0 ? 'Не встигли' : ahead ? 'За графіком' : 'Трохи відстаєте';
     const good = f >= 1 || (left > 0 && ahead);
-    return {
+    return Object.assign(this.visionVM('long', g), {
       title: g.title, icon: this.I[g.icon] || this.I.target, pct: Math.round(f * 100), expPct: Math.min(100, Math.round((expected / g.total) * 100)),
       progress: g.value + ' з ' + g.total + ' ' + g.unit + (g.value > g.total ? ' · +' + (g.value - g.total) : ''),
       endText: 'До ' + this.dateText(new Date(g.end)) + ' · ще ' + left + ' ' + this.pl(left, 'день', 'дні', 'днів'),
@@ -204,7 +216,7 @@ class Component extends DCLogic {
       openLog: () => this.setState({ logId: g.id, logKind: 'long', logMode: 'add', logVal: '', logTarget: null, toast: false }),
       logLabel: 'Записати прогрес: ' + g.title, removeLabel: 'Прибрати ціль: ' + g.title, remove: () => this.removeLong(g.id), swipe: (e) => this.swipeStart(e, 'long', g.id),
       handleId: 'long-' + g.id, dragLabel: 'Змінити порядок: ' + g.title + '. Перетягніть або натискайте стрілки вгору і вниз', drag: (e) => this.dragStart(e, 'long', g.id), dragKey: (e) => this.dragKey(e, 'long', g.id)
-    };
+    });
   }
   presetList() {
     const c = (id, title, cat, icon, target, step, unit) => ({ id, title, cat, icon, kind: 'count', target, step, unit, value: 0, meta: 'Кількість · мета ' + target + ' на день' });
@@ -723,7 +735,7 @@ class Component extends DCLogic {
     const pr = this.prog(t), done = pr >= 1, pct = Math.round(pr * 100), isCount = t.kind === 'count', ed = this.state.editing;
     const stepsArr = !isCount && Array.isArray(t.steps) ? t.steps : [], hasSteps = stepsArr.length > 0, sDone = stepsArr.filter((x) => x.done).length;
     const streak = this.goalStreak(t);
-    return {
+    return Object.assign(this.visionVM('task', t), {
       hasSteps, showBar: isCount || hasSteps, canSteps: !isCount && !ed,
       stepsLink: hasSteps ? 'Змінити кроки' : 'Додати кроки', stepsLabel: (hasSteps ? 'Змінити кроки: ' : 'Додати кроки: ') + t.title,
       openSteps: () => this.setState({ stepsId: t.id, stepDraft: '', toast: false }),
@@ -744,13 +756,90 @@ class Component extends DCLogic {
       decLabel: 'Відняти ' + (t.step || 1) + ': ' + t.title, incLabel: 'Додати ' + (t.step || 1) + ': ' + t.title,
       incBg: done ? 'var(--accent)' : 'var(--accentSoft)', incColor: done ? 'var(--onAccent)' : 'var(--accentText)',
       toggle: () => this.toggle(t.id), inc: () => this.step(t.id, 1), dec: () => this.step(t.id, -1)
-    };
+    });
   }
 
   fromKey(k) { const a = String(k).split('-').map(Number); return new Date(a[0], a[1], a[2]); }
+  persistPhoto(id, url) { try { localStorage.setItem('habit-photo-' + id, url); return true; } catch (e) { try { localStorage.removeItem('habit-photo-' + id); } catch (x) {} return false; } }
+  dropPhoto(id) { try { localStorage.removeItem('habit-photo-' + id); } catch (e) {} }
+  findGoal(kind, id) { return kind === 'long' ? this.state.longs.find((g) => g.id === id) : this.state.tasks.find((t) => t.id === id); }
+  visionVM(kind, g) {
+    const url = g.photo ? this.photos[g.photo] : null, cap = typeof g.caption === 'string' ? g.caption : '';
+    const has = !!url || !!cap.trim();
+    return {
+      hasVision: has, hasPhoto: !!url, photo: url || '', hasCaption: !!cap.trim(), caption: cap,
+      capLine: kind === 'long' ? 'var(--accent)' : 'var(--' + g.cat + ')',
+      viewLabel: 'Відкрити фото цілі: ' + g.title, openView: () => this.setState({ viewOf: { kind, id: g.id }, toast: false }),
+      visionBtn: has ? 'Змінити фото й текст' : 'Фото й текст', visionLabel: (has ? 'Змінити фото й текст: ' : 'Додати фото й текст: ') + g.title,
+      openVision: () => this.openVision(kind, g.id)
+    };
+  }
+  openVision(kind, id) {
+    const g = this.findGoal(kind, id);
+    if (!g) return;
+    this.setState({ vis: { kind, id, photo: g.photo ? this.photos[g.photo] || null : null, changed: false, caption: typeof g.caption === 'string' ? g.caption : '', err: '', busy: false }, viewOf: null, toast: false });
+  }
+  setVis(patch) { if (this.state.vis) this.setState({ vis: Object.assign({}, this.state.vis, patch) }); }
+  pickPhoto(e) {
+    const inp = e && e.target, f = inp && inp.files && inp.files[0];
+    if (!f) return;
+    try { inp.value = ''; } catch (x) {}
+    if (f.type && !/^image\//.test(f.type)) { this.setVis({ err: 'Це не схоже на фото. Виберіть картинку.' }); return; }
+    if (f.size > 30000000) { this.setVis({ err: 'Фото завелике. Виберіть менше.' }); return; }
+    this.setVis({ busy: true, err: '' });
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      try {
+        let w = img.naturalWidth, h = img.naturalHeight;
+        const k = Math.min(1, 1000 / Math.max(w, h));
+        w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+        let data = c.toDataURL('image/jpeg', 0.78);
+        if (data.length > 420000) data = c.toDataURL('image/jpeg', 0.62);
+        this.setVis({ photo: data, changed: true, busy: false, err: '' });
+      } catch (x) { this.setVis({ busy: false, err: 'Не вдалося обробити це фото. Спробуйте інше.' }); }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); this.setVis({ busy: false, err: 'Не вдалося відкрити це фото. Спробуйте інше.' }); };
+    img.src = url;
+  }
+  saveVision() {
+    const v = this.state.vis;
+    if (!v || v.busy) return;
+    const g = this.findGoal(v.kind, v.id);
+    if (!g) { this.setState({ vis: null }); return; }
+    const caption = (v.caption || '').slice(0, 300);
+    let photo = g.photo || null;
+    if (v.changed) {
+      if (v.photo) {
+        const nid = 'p' + (++this.cid) + '-' + Date.now();
+        if (!this.persistPhoto(nid, v.photo)) { this.setVis({ err: 'На телефоні не вистачає місця для цього фото. Спробуйте прибрати фото з іншої цілі.' }); return; }
+        this.photos[nid] = v.photo;
+        if (photo) { this.dropPhoto(photo); delete this.photos[photo]; }
+        photo = nid;
+      } else if (photo) { this.dropPhoto(photo); delete this.photos[photo]; photo = null; }
+    }
+    const upd = (x) => { const c = Object.assign({}, x); if (photo) c.photo = photo; else delete c.photo; if (caption.trim()) c.caption = caption; else delete c.caption; return c; };
+    if (v.kind === 'long') this.setState({ longs: this.state.longs.map((x) => (x.id === v.id ? upd(x) : x)), vis: null });
+    else this.setState({ tasks: this.state.tasks.map((x) => (x.id === v.id ? upd(x) : x)), vis: null });
+  }
+  visSheetVM() {
+    const v = this.state.vis;
+    if (!v) return { dialog: 'Фото й текст', title: '', hasPhoto: false, noPhoto: true, photo: '', pickText: 'Додати фото', draft: '', hasErr: false, err: '', busy: false, saveOp: '1' };
+    const g = this.findGoal(v.kind, v.id);
+    return { dialog: 'Фото й текст для цілі ' + (g ? g.title : ''), title: g ? g.title : '', hasPhoto: !!v.photo, noPhoto: !v.photo, photo: v.photo || '', pickText: v.busy ? 'Обробляю фото…' : 'Додати фото', draft: v.caption, hasErr: !!v.err, err: v.err, busy: !!v.busy, saveOp: v.busy ? '.5' : '1' };
+  }
+  viewVM() {
+    const o = this.state.viewOf, g = o ? this.findGoal(o.kind, o.id) : null;
+    if (!g || !g.photo || !this.photos[g.photo]) return { dialog: '', title: '', photo: '', alt: '', hasCaption: false, caption: '', edit: () => {} };
+    return { dialog: 'Фото цілі ' + g.title, title: g.title, photo: this.photos[g.photo], alt: 'Фото до цілі ' + g.title, hasCaption: !!(g.caption || '').trim(), caption: g.caption || '', edit: () => this.openVision(o.kind, o.id) };
+  }
   backupData() {
     const s = this.state;
-    return { app: 'habit-tracker', v: 1, exported: new Date().toISOString(), date: this.key(this.today), tasks: s.tasks, longs: s.longs, theme: s.theme, history: this.history };
+    const photos = {};
+    s.tasks.concat(s.longs).forEach((g) => { if (g.photo && this.photos[g.photo]) photos[g.photo] = this.photos[g.photo]; });
+    return { app: 'habit-tracker', v: 1, exported: new Date().toISOString(), date: this.key(this.today), tasks: s.tasks, longs: s.longs, theme: s.theme, history: this.history, photos };
   }
   exportBackup() {
     const json = JSON.stringify(this.backupData());
@@ -834,9 +923,21 @@ class Component extends DCLogic {
       history[k] = { has: d.has !== false, frac: Math.max(0, Math.min(1, d.frac)), done: fin(d.done) ? Math.max(0, Math.round(d.done)) : 0, total: fin(d.total) ? Math.max(0, Math.round(d.total)) : 0, cats };
       if (Array.isArray(d.ids)) history[k].ids = d.ids.filter((x) => typeof x === 'string').slice(0, 300).map((x) => x.slice(0, 60));
     });
+    const vis = (src, dst) => { if (typeof src.caption === 'string' && src.caption.trim()) dst.caption = src.caption.slice(0, 300); if (typeof src.photo === 'string' && /^[A-Za-z0-9_-]{1,60}$/.test(src.photo)) dst.photo = src.photo; };
+    const srcT = {}, srcL = {};
+    o.tasks.forEach((t) => { if (t && typeof t.id === 'string') srcT[t.id] = t; });
+    (Array.isArray(o.longs) ? o.longs : []).forEach((g) => { if (g && typeof g.id === 'string') srcL[g.id] = g; });
+    tasks.forEach((t) => { if (srcT[t.id]) vis(srcT[t.id], t); });
+    longs.forEach((g) => { if (srcL[g.id]) vis(srcL[g.id], g); });
+    const photos = {}, ph = o.photos && typeof o.photos === 'object' ? o.photos : {};
+    tasks.concat(longs).forEach((g) => {
+      if (!g.photo) return;
+      const u = ph[g.photo];
+      if (typeof u === 'string' && u.length < 3000000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)) photos[g.photo] = u; else delete g.photo;
+    });
     if (!tasks.length && !longs.length && !Object.keys(history).length) return null;
     const date = typeof o.date === 'string' && okKey(o.date) ? o.date : null;
-    return { tasks, longs, history, date, theme: o.theme === 'light' ? 'light' : o.theme === 'dark' ? 'dark' : null };
+    return { tasks, longs, history, date, photos, theme: o.theme === 'light' ? 'light' : o.theme === 'dark' ? 'dark' : null };
   }
   confirmImport() {
     const r = this.state.imp;
@@ -850,7 +951,16 @@ class Component extends DCLogic {
       tasks = tasks.map((t) => this.dayReset(t));
     }
     this.history = history;
-    const patch = { tasks, longs: r.longs, imp: null, bkMsg: 'Прогрес відновлено з копії.', bkErr: false, editing: false, undo: null };
+    let lost = 0;
+    const fix = (g) => {
+      if (!g.photo) return g;
+      const u = (r.photos || {})[g.photo];
+      if (u && this.persistPhoto(g.photo, u)) { this.photos[g.photo] = u; return g; }
+      lost++; const c = Object.assign({}, g); delete c.photo; return c;
+    };
+    tasks = tasks.map(fix);
+    const longs = r.longs.map(fix);
+    const patch = { tasks, longs, imp: null, bkMsg: 'Прогрес відновлено з копії.' + (lost ? ' Частину фото не вдалося зберегти: на телефоні не вистачає місця.' : ''), bkErr: false, editing: false, undo: null };
     if (r.theme) patch.theme = r.theme;
     this.setState(patch);
   }
@@ -1075,6 +1185,7 @@ class Component extends DCLogic {
       editBg: s.editing ? 'var(--accent)' : 'var(--surface)', editFg: s.editing ? 'var(--onAccent)' : 'var(--text)',
       logOpen: !!this.logVM(), log: this.logVM() || {}, closeLog: () => this.setState({ logId: null, logVal: '', logTarget: null }), saveLog: (e) => this.saveLog(e),
       verLine: 'Версія ' + this.VERSION + ' · ' + this.CHANGELOG[0].date, verAria: 'Версія ' + this.VERSION + ', показати список змін', verOpen: !!s.verOpen, openVer: () => this.setState({ verOpen: true, toast: false }), closeVer: () => this.setState({ verOpen: false }),
+      visOpen: !!s.vis, vs: this.visSheetVM(), viewOpen: !!s.viewOf && !!this.viewVM().photo, vw: this.viewVM(), closeView: () => this.setState({ viewOf: null }), closeVision: () => this.setState({ vis: null }), pickPhoto: (e) => this.pickPhoto(e), clearPhoto: () => this.setVis({ photo: null, changed: true, err: '' }), setCaption: (e) => this.setVis({ caption: e && e.target ? String(e.target.value).slice(0, 300) : '' }), saveVision: () => this.saveVision(),
       stepsOpen: !!s.stepsId, sp: this.stepsVM(), stepDraft: s.stepDraft, closeSteps: () => this.setState({ stepsId: null, stepDraft: '' }), addStep: (e) => this.addStep(e), setStepDraft: (e) => this.setState({ stepDraft: e && e.target ? String(e.target.value).slice(0, 60) : '' }),
       changelog: this.CHANGELOG.map((c, i) => ({ v: c.v, date: c.date, items: c.items, color: i === 0 ? 'var(--accentText)' : 'var(--text)' })),
       bk: this.backupVM(), imp: this.impVM(), impOpen: !!s.imp, exportBackup: () => this.exportBackup(), importFile: (e) => this.importFile(e), confirmImport: () => this.confirmImport(), cancelImport: () => this.setState({ imp: null }),

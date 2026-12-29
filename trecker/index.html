@@ -78,7 +78,7 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
 <div class="fade-in" role="status" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--dangerSoft); color: var(--text)">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--danger)"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-<span style="font-size: 14px; line-height: 1.45">Кошик прибирає ціль, а за ручку з крапками картку можна перетягнути вище чи нижче. Прибрану ціль можна повернути.</span>
+<span style="font-size: 14px; line-height: 1.45">Кошик прибирає ціль, ручка з крапками змінює порядок, а «Фото й текст» додає картинку мрії й нотатку. Прибрану ціль можна повернути.</span>
 </div>
 </sc-if>
 <sc-if value="{{hasTasks}}" hint-placeholder-val="{{ true }}">
@@ -174,6 +174,24 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 </button>
 </sc-if>
 </div>
+<sc-if value="{{t.hasVision}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{t.openView}}" aria-label="{{t.viewLabel}}" style="display: block; width: 100%; padding: 0; border-radius: 18px; overflow: hidden; background: var(--surface2)">
+<img src="{{t.photo}}" alt="" style="display: block; width: 100%; height: 168px; object-fit: cover">
+</button>
+</sc-if>
+<sc-if value="{{t.hasCaption}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 2px 4px 2px 12px; border-left: 3px solid {{t.capLine}}; font-size: 14px; line-height: 1.5; color: var(--text); white-space: pre-line; overflow-wrap: anywhere">{{t.caption}}</p>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{t.editing}}" hint-placeholder-val="{{ false }}">
+<button class="fade-in" onClick="{{t.openVision}}" aria-label="{{t.visionLabel}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 12px; background: var(--accentSoft); color: var(--accentText); font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3zM21 15l-5-5L5 20"></path></svg>
+{{t.visionBtn}}
+</button>
+</sc-if>
 <sc-if value="{{t.hasSteps}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 2px; padding-left: 50px">
 <sc-for list="{{t.steps}}" as="st" hint-placeholder-count="3">
@@ -248,7 +266,7 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <sc-if value="{{editingLongs}}" hint-placeholder-val="{{ false }}">
 <div class="fade-in" role="status" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--dangerSoft); color: var(--text)">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--danger)"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-<span style="font-size: 14px; line-height: 1.45">Кошик прибирає ціль, а за ручку з крапками картку можна перетягнути вище чи нижче. Прибрану ціль можна повернути.</span>
+<span style="font-size: 14px; line-height: 1.45">Кошик прибирає ціль, ручка з крапками змінює порядок, а «Фото й текст» додає картинку мрії й нотатку. Прибрану ціль можна повернути.</span>
 </div>
 </sc-if>
 
@@ -294,6 +312,24 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 </button>
 </sc-if>
 </div>
+<sc-if value="{{lg.hasVision}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{lg.hasPhoto}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{lg.openView}}" aria-label="{{lg.viewLabel}}" style="display: block; width: 100%; padding: 0; border-radius: 18px; overflow: hidden; background: var(--surface2)">
+<img src="{{lg.photo}}" alt="" style="display: block; width: 100%; height: 168px; object-fit: cover">
+</button>
+</sc-if>
+<sc-if value="{{lg.hasCaption}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 2px 4px 2px 12px; border-left: 3px solid {{lg.capLine}}; font-size: 14px; line-height: 1.5; color: var(--text); white-space: pre-line; overflow-wrap: anywhere">{{lg.caption}}</p>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{lg.editing}}" hint-placeholder-val="{{ false }}">
+<button class="fade-in" onClick="{{lg.openVision}}" aria-label="{{lg.visionLabel}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 12px; background: var(--accentSoft); color: var(--accentText); font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3zM21 15l-5-5L5 20"></path></svg>
+{{lg.visionBtn}}
+</button>
+</sc-if>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
 <span style="font-family: 'Unbounded', 'Onest', sans-serif; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{lg.progress}}</span>
@@ -770,6 +806,63 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <div class="toast-up" role="status" style="position: absolute; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 20px; background: var(--toast); color: var(--toastText); box-shadow: 0 12px 32px rgba(0,0,0,.3)">
 <span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.4">{{undoText}}</span>
 <button onClick="{{undoRemove}}" style="flex: none; height: 44px; padding: 0 16px; border-radius: 14px; font-size: 14px; font-weight: 700; color: var(--toastAction)">Повернути</button>
+</div>
+</sc-if>
+
+<sc-if value="{{viewOpen}}" hint-placeholder-val="{{ false }}">
+<div class="fade-in" role="dialog" aria-label="{{vw.dialog}}" style="position: absolute; inset: 0; background: rgba(4,4,14,.97); display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; color: #F5F5FA">
+<span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.3">{{vw.title}}</span>
+<button onClick="{{closeView}}" aria-label="Закрити фото" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: rgba(255,255,255,.12); color: #F5F5FA; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center">
+<img src="{{vw.photo}}" alt="{{vw.alt}}" style="max-width: 100%; max-height: 100%; border-radius: 18px; object-fit: contain">
+</div>
+<sc-if value="{{vw.hasCaption}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; flex: none; max-height: 30%; overflow-y: auto; font-size: 15px; line-height: 1.5; color: #F5F5FA; white-space: pre-line; overflow-wrap: anywhere">{{vw.caption}}</p>
+</sc-if>
+<button onClick="{{vw.edit}}" style="flex: none; height: 52px; border-radius: 16px; background: rgba(255,255,255,.12); color: #F5F5FA; font-size: 15px; font-weight: 700">Змінити фото чи текст</button>
+</div>
+</sc-if>
+
+<sc-if value="{{visOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<button class="fade-in" onClick="{{closeVision}}" aria-label="Закрити" style="position: absolute; inset: 0; width: 100%; height: 100%; background: var(--overlay); transform: none"></button>
+<div class="sheet-in" role="dialog" aria-label="{{vs.dialog}}" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 92%; overflow-y: auto; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--solid); box-shadow: 0 -12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="align-self: center; flex: none; width: 40px; height: 5px; border-radius: 3px; background: var(--calTrack)"></span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">Фото й текст</h2>
+<span style="font-size: 14px; line-height: 1.4; color: var(--text2)">{{vs.title}}</span>
+</div>
+<sc-if value="{{vs.hasPhoto}}" hint-placeholder-val="{{ false }}">
+<img src="{{vs.photo}}" alt="Вибране фото" style="display: block; width: 100%; height: 200px; object-fit: cover; border-radius: 18px; background: var(--surface2)">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="position: relative; height: 48px; border-radius: 14px; background: var(--accentSoft); color: var(--accentText); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer">
+Інше фото
+<input type="file" accept="image/*" onChange="{{pickPhoto}}" aria-label="Вибрати інше фото" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+<button onClick="{{clearPhoto}}" style="height: 48px; border-radius: 14px; background: var(--dangerSoft); color: var(--danger); font-size: 14px; font-weight: 700">Прибрати фото</button>
+</div>
+</sc-if>
+<sc-if value="{{vs.noPhoto}}" hint-placeholder-val="{{ true }}">
+<label style="position: relative; height: 150px; border-radius: 18px; border: 1.5px dashed var(--ctrl); color: var(--text2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accentText)"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3zM21 15l-5-5L5 20"></path></svg>
+<span>{{vs.pickText}}</span>
+<input type="file" accept="image/*" onChange="{{pickPhoto}}" aria-label="Додати фото до цілі" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+</sc-if>
+<label for="visText" style="font-size: 14px; font-weight: 600; color: var(--text2)">Текст під фото</label>
+<textarea id="visText" value="{{vs.draft}}" onInput="{{setCaption}}" maxLength="300" rows="3" placeholder="Наприклад: яким я хочу бути до літа" style="min-height: 96px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 16px; line-height: 1.45; resize: none; outline-color: var(--accent)"></textarea>
+<sc-if value="{{vs.hasErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--danger)">{{vs.err}}</p>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{closeVision}}" style="height: 52px; border-radius: 16px; background: var(--surface2); color: var(--text); font-size: 15px; font-weight: 700">Скасувати</button>
+<button onClick="{{saveVision}}" disabled="{{vs.busy}}" style="height: 52px; border-radius: 16px; background: var(--accent); color: var(--onAccent); font-size: 15px; font-weight: 700; opacity: {{vs.saveOp}}">Зберегти</button>
+</div>
+</div>
 </div>
 </sc-if>
 
