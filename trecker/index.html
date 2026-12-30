@@ -81,6 +81,23 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <span style="font-size: 14px; line-height: 1.45">Кошик прибирає ціль, ручка з крапками змінює порядок, а «Фото й текст» додає картинку мрії й нотатку. Прибрану ціль можна повернути.</span>
 </div>
 </sc-if>
+<sc-if value="{{bkNudge.show}}" hint-placeholder-val="{{ false }}">
+<div class="glass fade-in" role="status" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 24px; background: var(--heroBg), var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow)">
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--accentSoft); color: var(--accentText); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4"></path></svg>
+</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: 700; line-height: 1.35">{{bkNudge.title}}</span>
+<span style="font-size: 13px; line-height: 1.45; color: var(--text2)">Збережіть копію у файл, щоб прогрес і фото не загубилися, навіть якщо щось станеться з телефоном.</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px">
+<button onClick="{{exportBackup}}" style="height: 44px; border-radius: 14px; background: var(--accent); color: var(--onAccent); font-size: 14px; font-weight: 700">Зберегти копію</button>
+<button onClick="{{bkNudge.later}}" style="height: 44px; border-radius: 14px; background: var(--surface2); color: var(--text); font-size: 14px; font-weight: 700">Пізніше</button>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{hasTasks}}" hint-placeholder-val="{{ true }}">
 <button class="glass" onClick="{{goStats}}" aria-label="{{sum.aria}}" style="display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; padding: 20px 18px; border-radius: 30px; background: var(--heroBg), var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow)">
 <div style="position: relative; width: 76px; height: 76px; flex: none">
@@ -407,6 +424,12 @@ html,body{margin:0;height:100%;background:#0C0D1A;overscroll-behavior:none}#app{
 <span style="font-size: 17px; font-weight: 700; line-height: 1.3">{{dr.title}}</span>
 <span style="font-size: 13px; color: var(--text2)">{{dr.endText}}</span>
 </div>
+<sc-if value="{{dr.notEditing}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{dr.toggleDone}}" aria-pressed="{{dr.donePressed}}" aria-label="{{dr.doneLabel}}" style="flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; background: {{dr.doneBg}}; color: {{dr.doneFg}}; transition: background .2s, color .2s">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+{{dr.doneText}}
+</button>
+</sc-if>
 <sc-if value="{{dr.editing}}" hint-placeholder-val="{{ false }}">
 <button class="fade-in" data-handle="{{dr.handleId}}" onPointerDown="{{dr.drag}}" onKeyDown="{{dr.dragKey}}" aria-label="{{dr.dragLabel}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--surface2); color: var(--text2); display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></svg>

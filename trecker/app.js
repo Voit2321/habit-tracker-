@@ -36,6 +36,7 @@ class Component extends DCLogic {
     this.photos = {};
     // Версія застосунку й список змін: нову версію дописуйте першою в цей список.
     this.CHANGELOG = [
+      { v: '2.0', date: '30 грудня 2026', items: ['Нагадування зберегти резервну копію, якщо її давно не робили', 'Легка вібрація, коли ціль виконано, і довша, коли закрито весь день', 'Мрію можна позначити як здійснену'] },
       { v: '1.9', date: '29 грудня 2026', items: ['Новий розділ «Мрії» у вкладці «Цілі»: велике фото й текст без жодних цифр', 'Фото й текст можна додати одразу під час створення цілі, і вони зʼявляються на картці', 'Кількість і одиниця в цілі на термін тепер необовʼязкові: без них ціль збережеться як мрія'] },
       { v: '1.8', date: '29 грудня 2026', items: ['Фото й текст у цілі: додайте картинку мрії й нотатку під нею (олівець → «Фото й текст»)', 'Фото стискаються, щоб не забивати памʼять, і потрапляють у резервну копію'] },
       { v: '1.7', date: '29 грудня 2026', items: ['Кроки всередині цілі: розбийте ціль на підпункти, кожен зі своєю галочкою', 'Серія для кожної цілі: скільки днів поспіль її виконано', 'Порядок цілей: у режимі редагування перетягніть картку за ручку'] },
@@ -90,7 +91,7 @@ class Component extends DCLogic {
       editing: false, undo: null, logId: null, logKind: 'task', logMode: 'add', logVal: '', logTarget: null,
       longs: saved && Array.isArray(saved.longs) ? saved.longs : [], longSheet: false, lform: this.freshLong(),
       sheet: false, toast: false, sheetCat: 'sport', sheetMode: 'presets', form: this.freshForm(),
-      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null, verOpen: false, stepsId: null, stepDraft: '', vis: null, viewOf: null, goalsView: 'long', dreams: saved && Array.isArray(saved.dreams) ? saved.dreams : [],
+      lastBackup: (saved && saved.lastBackup) || null, bkMsg: '', bkErr: false, imp: null, verOpen: false, stepsId: null, stepDraft: '', vis: null, viewOf: null, goalsView: 'long', dreams: saved && Array.isArray(saved.dreams) ? saved.dreams : [], bkSnooze: (saved && saved.bkSnooze) || null,
       viewY: this.today.getFullYear(), viewM: this.today.getMonth(), selT: this.today.getTime()
     };
   }
@@ -107,7 +108,7 @@ class Component extends DCLogic {
   save() {
     try {
       const s = this.state;
-      localStorage.setItem(this.STORE, JSON.stringify({ v: 1, date: this.key(this.today), tasks: s.tasks, longs: s.longs, theme: s.theme, history: this.history, lastBackup: s.lastBackup, dreams: s.dreams }));
+      localStorage.setItem(this.STORE, JSON.stringify({ v: 1, date: this.key(this.today), tasks: s.tasks, longs: s.longs, theme: s.theme, history: this.history, lastBackup: s.lastBackup, dreams: s.dreams, bkSnooze: s.bkSnooze }));
     } catch (e) {}
     const bg = this.state.theme === 'light' ? '#F4F4FA' : '#0C0D1A';
     document.documentElement.style.background = bg;
@@ -201,6 +202,25 @@ class Component extends DCLogic {
     const g = extra({ id: 'L' + (++this.cid) + '-' + Date.now(), title, icon: 'target', total, value: 0, unit: (f.unit || '').trim() || 'разів', start: this.today.getTime(), end: this.longEnd(f).getTime() });
     this.setState({ longs: this.state.longs.concat([g]), longSheet: false, lform: this.freshLong(), goalsView: 'long', editing: false });
   }
+  buzz(p) { try { if (!this.reduce && typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  toggleDream(id) {
+    let nowDone = false;
+    const dreams = this.state.dreams.map((d) => { if (d.id !== id) return d; const c = Object.assign({}, d); if (c.done) { delete c.done; delete c.doneAt; } else { c.done = true; c.doneAt = this.today.getTime(); nowDone = true; } return c; });
+    if (nowDone) this.buzz([20, 40, 30]);
+    this.setState({ dreams });
+  }
+  backupNudge() {
+    const s = this.state, t = this.today.getTime(), D = 86400000;
+    const hasData = s.tasks.length + s.longs.length + s.dreams.length > 0;
+    const daysUsed = Object.keys(this.history).length;
+    const snoozed = s.bkSnooze && this.fromKey(s.bkSnooze).getTime() > t;
+    let title = '', show = false;
+    if (s.lastBackup) {
+      const ago = Math.round((t - this.fromKey(s.lastBackup).getTime()) / D);
+      if (ago >= 7) { show = true; title = 'Остання копія прогресу була ' + ago + ' ' + this.pl(ago, 'день', 'дні', 'днів') + ' тому'; }
+    } else if (daysUsed >= 3) { show = true; title = 'Ви ще не зберігали копію прогресу'; }
+    return { show: show && hasData && !snoozed && !s.editing, title, later: () => this.setState({ bkSnooze: this.key(this.shift(this.today, 3)) }) };
+  }
   removeDream(id) {
     const idx = this.state.dreams.findIndex((g) => g.id === id);
     if (idx < 0) return;
@@ -215,7 +235,8 @@ class Component extends DCLogic {
     if (d.end) { const left = Math.round((d.end - todayT) / D); endText = left > 0 ? 'До ' + this.dateText(new Date(d.end)) + ' · ще ' + left + ' ' + this.pl(left, 'день', 'дні', 'днів') : 'Термін був ' + this.dateText(new Date(d.end)); }
     const v = this.visionVM('dream', d);
     return Object.assign(v, {
-      title: d.title, endText, noPhoto: !v.hasPhoto, editing: this.state.editing,
+      title: d.title, endText: d.done ? 'Здійснено' + (d.doneAt ? ' ' + new Date(d.doneAt).getDate() + ' ' + this.MG[new Date(d.doneAt).getMonth()] : '') : endText, noPhoto: !v.hasPhoto, editing: this.state.editing, notEditing: !this.state.editing,
+      toggleDone: () => this.toggleDream(d.id), donePressed: d.done ? 'true' : 'false', doneLabel: (d.done ? 'Зняти позначку «Здійснено»: ' : 'Позначити мрію здійсненою: ') + d.title, doneText: d.done ? 'Здійснено' : 'Здійснити', doneBg: d.done ? 'var(--upBg)' : 'var(--surface2)', doneFg: d.done ? 'var(--up)' : 'var(--text2)',
       addPhotoLabel: 'Додати фото до мрії: ' + d.title,
       removeLabel: 'Прибрати мрію: ' + d.title, remove: () => this.removeDream(d.id), swipe: (e) => this.swipeStart(e, 'dream', d.id),
       handleId: 'dream-' + d.id, dragLabel: 'Змінити порядок: ' + d.title + '. Перетягніть або натискайте стрілки вгору і вниз', drag: (e) => this.dragStart(e, 'dream', d.id), dragKey: (e) => this.dragKey(e, 'dream', d.id)
@@ -564,7 +585,10 @@ class Component extends DCLogic {
     const tasks = this.state.tasks.map((t) => (t.id === id ? fn(Object.assign({}, t)) : t));
     const after = this.todayData(tasks).frac;
     const patch = { tasks };
+    const was = (this.state.tasks.find((t) => t.id === id) || {}), now = tasks.find((t) => t.id === id) || {};
+    if (this.prog(now) >= 1 && this.prog(was) < 1) this.buzz(18);
     if (before < 1 && after >= 1) {
+      this.buzz([30, 60, 30, 60, 60]);
       patch.toast = true;
       clearTimeout(this.toastT);
       this.toastT = setTimeout(() => this.setState({ toast: false }), 3600);
@@ -986,6 +1010,7 @@ class Component extends DCLogic {
       const title = str(d.title, 80).trim();
       if (!title) return;
       const x = { id: str(d.id, 60) || 'Dr' + i + '-' + Date.now(), title, start: fin(d.start) ? d.start : this.today.getTime(), end: fin(d.end) ? d.end : null };
+      if (d.done === true) { x.done = true; if (fin(d.doneAt)) x.doneAt = d.doneAt; }
       vis(d, x); dreams.push(x);
     });
     const photos = {}, ph = o.photos && typeof o.photos === 'object' ? o.photos : {};
@@ -1249,6 +1274,7 @@ class Component extends DCLogic {
       editBg: s.editing ? 'var(--accent)' : 'var(--surface)', editFg: s.editing ? 'var(--onAccent)' : 'var(--text)',
       logOpen: !!this.logVM(), log: this.logVM() || {}, closeLog: () => this.setState({ logId: null, logVal: '', logTarget: null }), saveLog: (e) => this.saveLog(e),
       verLine: 'Версія ' + this.VERSION + ' · ' + this.CHANGELOG[0].date, verAria: 'Версія ' + this.VERSION + ', показати список змін', verOpen: !!s.verOpen, openVer: () => this.setState({ verOpen: true, toast: false }), closeVer: () => this.setState({ verOpen: false }),
+      bkNudge: this.backupNudge(),
       visOpen: !!s.vis, vs: this.visSheetVM(), viewOpen: !!s.viewOf && !!this.viewVM().photo, vw: this.viewVM(), closeView: () => this.setState({ viewOf: null }), closeVision: () => this.setState({ vis: null }), pickPhoto: (e) => this.pickPhoto(e), clearPhoto: () => this.setVis({ photo: null, changed: true, err: '' }), setCaption: (e) => this.setVis({ caption: e && e.target ? String(e.target.value).slice(0, 300) : '' }), saveVision: () => this.saveVision(),
       stepsOpen: !!s.stepsId, sp: this.stepsVM(), stepDraft: s.stepDraft, closeSteps: () => this.setState({ stepsId: null, stepDraft: '' }), addStep: (e) => this.addStep(e), setStepDraft: (e) => this.setState({ stepDraft: e && e.target ? String(e.target.value).slice(0, 60) : '' }),
       changelog: this.CHANGELOG.map((c, i) => ({ v: c.v, date: c.date, items: c.items, color: i === 0 ? 'var(--accentText)' : 'var(--text)' })),
